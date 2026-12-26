@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Haxcode icon">
+  <defs>
+    <linearGradient id="sig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF7A3D"/>
+      <stop offset="1" stop-color="#FF4D1C"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#0A0C0E"/>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="none" stroke="#23272E" stroke-width="4"/>
+  <rect x="112" y="112" width="60" height="288" rx="12" fill="#F4F1EA"/>
+  <rect x="340" y="112" width="60" height="288" rx="12" fill="#F4F1EA"/>
+  <path d="M208 208 L288 256 L208 304" fill="none" stroke="url(#sig)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="208" y="368" width="112" height="26" rx="6" fill="url(#sig)"/>
+</svg>

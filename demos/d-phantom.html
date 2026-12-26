@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo D v1 — Mascote Claude · Haxcode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--preto:#07050d;--tinta:#100b19;--roxo:#7b2ff7;--roxo2:#5b16c9;--laranja:#ff6b1a;--laranja2:#ff8a47;--lilas:#cdb8ff;--branco:#fff;--cinza:#a79fb8;--cinza2:#615873;--linha:rgba(255,255,255,.14);--ok:#34d399;--ease:cubic-bezier(.2,.8,.2,1)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.4s ease}
+.ready #gl{opacity:1}
+body{background:var(--preto);color:var(--branco);font-family:'Archivo',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(55% 35% at 50% 88%,rgba(255,107,26,.18),transparent 70%),linear-gradient(180deg,#07050d 0%,#140b2e 55%,#241040 82%,#2a1158 100%);mask-image:linear-gradient(#000 55%,transparent 95%);-webkit-mask-image:linear-gradient(#000 55%,transparent 95%)}
+.grain{position:fixed;inset:-100px;z-index:3;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-30px,20px)}40%{transform:translate(20px,-30px)}60%{transform:translate(-20px,-20px)}80%{transform:translate(30px,30px)}}
+.cur{position:fixed;z-index:50;width:10px;height:10px;border-radius:50%;background:var(--laranja);pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .25s,height .25s,background .25s}
+.cur.big{width:44px;height:44px;background:var(--lilas)}
+@media(pointer:coarse){.cur{display:none}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 48px;position:relative;z-index:10}
+.logo{font-weight:900;letter-spacing:-.02em;font-size:19px;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--roxo),var(--laranja));display:inline-block;box-shadow:0 0 24px rgba(123,47,247,.7)}
+.logo span{color:var(--lilas)}
+nav .links{display:flex;gap:30px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--cinza)}
+nav .links a{color:inherit;text-decoration:none;transition:color .2s}
+nav .links a:hover{color:var(--laranja2)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;transition:.25s;border:1px solid transparent;cursor:pointer}
+.btn-o{background:var(--laranja);color:#fff;box-shadow:0 8px 30px rgba(255,107,26,.4)}
+.btn-o:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,107,26,.6)}
+.btn-k{background:var(--tinta);color:#fff;border-color:var(--linha)}
+.btn-k:hover{border-color:var(--roxo);transform:translateY(-2px)}
+main{max-width:1240px;margin:0 auto;padding:30px 48px 0;position:relative;z-index:10}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center;min-height:82vh}
+.hud{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--laranja2);text-transform:uppercase;display:flex;gap:14px;align-items:center;margin-bottom:22px;animation:up .7s var(--ease) both}
+.hud::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--laranja);box-shadow:0 0 12px var(--laranja);animation:blink 1.6s infinite}
+h1{font-weight:900;font-size:clamp(46px,5.6vw,78px);line-height:1.02;letter-spacing:-.03em;animation:up .7s .1s var(--ease) both}
+h1 em{font-style:normal;background:linear-gradient(110deg,var(--lilas),var(--roxo) 45%,var(--laranja) 75%,var(--lilas));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+.sub{margin:22px 0 30px;color:var(--cinza);font-size:17px;line-height:1.65;max-width:500px;animation:up .7s .2s var(--ease) both}
+.sub code{font-family:'IBM Plex Mono',monospace;color:var(--laranja2);font-size:15px;background:rgba(255,107,26,.08);padding:2px 7px;border-radius:6px}
+.ctas{display:flex;gap:14px;animation:up .7s .3s var(--ease) both}
+.stats{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap;animation:up .7s .4s var(--ease) both}
+.stat b{font-family:'IBM Plex Mono',monospace;font-size:21px;color:var(--laranja2);display:block}
+.stat span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza)}
+/* Code card */
+.code{background:rgba(16,11,25,.82);backdrop-filter:blur(14px);border:1px solid var(--linha);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 60px rgba(123,47,247,.25);animation:up .8s .25s var(--ease) both}
+.code-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--linha);background:rgba(255,255,255,.03);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--cinza)}
+.code-h .dot{width:11px;height:11px;border-radius:50%}
+.code-h .right{margin-left:auto;color:var(--ok);font-weight:600}
+.code-h .right i{font-style:normal;animation:blink 1.6s infinite}
+.code-body{padding:20px 22px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.85;min-height:280px;white-space:pre-wrap}
+.k{color:#c792ea}.s{color:#ff8a47}.f{color:#cdb8ff}.n{color:#ffd166}.c{color:#615873}.p{color:#a79fb8}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--laranja);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.copy{margin:0 22px 20px;width:calc(100% - 44px);text-align:center}
+.chips{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--linha);background:rgba(123,47,247,.08);color:var(--lilas)}
+.chip b{color:var(--ok)}
+.ticker{margin-top:56px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:15px 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-block;animation:marquee 26s linear infinite;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--cinza)}
+.ticker-track b{color:var(--laranja2)}
+/* Painel ao vivo */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.dash{margin-top:90px;padding:70px 0 30px}
+.dash h2{font-weight:900;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.03em}
+.dash h2 em{font-style:normal;color:var(--laranja)}
+.dash .lead{color:var(--cinza);margin-top:12px;max-width:560px;line-height:1.6}
+.dash-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:36px}
+.glass{background:rgba(16,11,25,.72);border:1px solid var(--linha);border-radius:18px;padding:24px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.glass h3{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilas);margin-bottom:16px;display:flex;justify-content:space-between}
+.glass h3 i{font-style:normal;color:var(--ok);animation:blink 1.6s infinite}
+#spark{width:100%;height:150px;display:block}
+.feed{font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:2;color:#d8d2e8;min-height:150px;overflow:hidden}
+.feed b{color:var(--laranja2)}.feed .ok{color:var(--ok)}.feed .dim{color:var(--cinza2)}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 18px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--roxo),var(--laranja));width:0;transition:width 1.2s var(--ease)}
+.kv{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--linha)}
+.kv:last-child{border:0}.kv b{color:var(--laranja2)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.price{border-radius:18px;padding:26px;border:1px solid var(--linha);background:rgba(16,11,25,.72);backdrop-filter:blur(12px);transition:transform .25s,box-shadow .25s;position:relative}
+.price:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 40px rgba(123,47,247,.25)}
+.price.hot{border:2px solid var(--roxo);background:linear-gradient(170deg,rgba(123,47,247,.22),rgba(16,11,25,.72) 60%)}
+.price .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;padding:5px 14px;border-radius:99px;letter-spacing:.08em;white-space:nowrap}
+.price h4{font-size:17px}.price .big{font-size:38px;font-weight:900;letter-spacing:-.03em;margin:12px 0 4px}
+.price .big small{font-size:15px;color:var(--cinza);font-weight:500}
+.price p{color:var(--cinza);font-size:13.5px;line-height:1.6}
+.price .btn{margin-top:20px;width:100%;text-align:center}
+.faq{margin-top:90px;padding:70px 0 30px}
+.faq h2{font-weight:900;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em}
+.faq details{background:rgba(16,11,25,.72);border:1px solid var(--linha);border-radius:14px;padding:18px 22px;margin-top:12px;backdrop-filter:blur(12px)}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--laranja);font-family:'IBM Plex Mono',monospace}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--cinza);margin-top:10px;line-height:1.6}
+footer{border-top:1px solid var(--linha);padding:34px 0;color:var(--cinza);font-size:14px;position:relative;z-index:10}
+footer .wrap{max-width:1240px;margin:0 auto;padding:0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:960px){.hero{grid-template-columns:1fr}nav .links{display:none}main{padding:24px 24px 0}nav{padding:16px 24px}.dash-grid,.prices{grid-template-columns:1fr}footer .wrap{padding:0 24px}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><div class="sky"></div>
+<div class="grain"></div>
+<div class="cur" id="cur"></div>
+<nav>
+  <div class="logo"><i></i>PHANTOM<span>_CLI</span></div>
+  <div class="links"><a href="#">&gt; modelos</a><a href="#">&gt; planos</a><a href="#">&gt; docs</a><a href="#">&gt; status</a></div>
+  <a class="btn btn-o" href="#">$ entrar</a>
+</nav>
+<main>
+  <section class="hero">
+    <div>
+      <p class="hud">SYS.ONLINE · API v2 · 99,98% uptime</p>
+      <h1>Do terminal<br><em>ao seu produto.</em></h1>
+      <p class="sub">Use o Claude no Claude Code e nas suas integrações com planos fixos. Chame <code>claude-opus-5-6</code> e receba resposta em ~180ms — sem cobrança por uso.</p>
+      <div class="ctas">
+        <a class="btn btn-o" href="#">Criar chave de API →</a>
+        <a class="btn btn-k" href="#">Ver documentação</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="counter">0</b><span>tokens processados</span></div>
+        <div class="stat"><b>~180ms</b><span>latência média</span></div>
+        <div class="stat"><b>3</b><span>modelos elite</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="code">
+        <div class="code-h">
+          <span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
+          <span style="margin-left:8px">▸ request.js</span>
+          <span class="right"><i>●</i> Terminal conectado</span>
+        </div>
+        <div class="code-body" id="code"></div>
+        <button class="btn btn-k copy" id="copyBtn">⧉ Copiar código</button>
+      </div>
+      <div class="chips">
+        <span class="chip">200 OK · <b>184ms</b></span>
+        <span class="chip">model: <b>opus-5.6</b></span>
+        <span class="chip">tokens: <b>1.284</b></span>
+      </div>
+    </div>
+  </section>
+  <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+  <section class="dash reveal">
+    <h2>Painel <em>ao vivo.</em></h2>
+    <p class="lead">Latência real, consumo por modelo e pacotes — tudo atualizado em tempo real, sem recarregar a página.</p>
+    <div class="dash-grid">
+      <div class="glass">
+        <h3>Latência · últimos 60s <i>● LIVE</i></h3>
+        <canvas id="spark" width="640" height="150"></canvas>
+        <div class="kv"><span>Latência atual</span><b id="latNow">— ms</b></div>
+        <div class="kv"><span>Tokens hoje</span><b id="tokToday">0</b></div>
+        <div class="kv"><span>Requisições hoje</span><b id="reqToday">0</b></div>
+        <div style="margin-top:14px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--cinza)">CAPACIDADE DO GATEWAY</span>
+        <div class="meter"><i id="capBar"></i></div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--laranja2)" id="capTxt">0%</span></div>
+      </div>
+      <div class="glass">
+        <h3>Feed de requisições <i>● LIVE</i></h3>
+        <div class="feed" id="feed"></div>
+        <div class="kv" style="margin-top:14px"><span>Chave de API</span><b>sk-gw-••••••••4f2a</b></div>
+        <button class="btn btn-o" style="width:100%;text-align:center;margin-top:14px" onclick="navigator.clipboard&&navigator.clipboard.writeText('sk-gw-demo-4f2a');this.textContent='✓ Chave copiada!'">⧉ Copiar chave de API</button>
+      </div>
+    </div>
+    <div class="prices">
+      <div class="price tilt"><h4>Pro</h4><div class="big">R$ 50<small> / mês</small></div><p>Pra começar. 50 milhões de tokens de entrada e 50 milhões de saída.</p><a class="btn btn-k" href="#">Assinar Pro</a></div>
+      <div class="price hot tilt"><span class="tag">★ MAIS VENDIDO</span><h4>Max 5x</h4><div class="big">R$ 187<small> / mês</small></div><p>Pra quem usa todos os dias no Claude Code, com prioridade de rota.</p><a class="btn btn-o" href="#">Assinar Max 5x</a></div>
+      <div class="price tilt"><h4>Ilimitado</h4><div class="big">R$ 349<small> / mês</small></div><p>Sem teto de uso. Pra times e projetos grandes, sem pensar em saldo.</p><a class="btn btn-k" href="#">Falar com vendas</a></div>
+    </div>
+  </section>
+
+  <section class="faq reveal">
+    <h2>Dúvidas</h2>
+    <details><summary>Funciona no Claude Code?</summary><p>Sim. Peça a configuração do seu plano pelo WhatsApp e aponte o <code>ANTHROPIC_BASE_URL</code> para o nosso endereço.</p></details>
+    <details><summary>Preciso mudar meu código?</summary><p>Não. Troca a URL base e a chave no SDK que você já usa — o resto fica igual.</p></details>
+    <details><summary>Como eu pago?</summary><p>Plano mensal fixo: Pro, Max 5x ou Ilimitado. Sem cobrança por uso.</p></details>
+    <details><summary>Vocês montam pra mim?</summary><p>Sim. Atendimento automático, automações e integrações com o que você já usa.</p></details>
+  </section>
+</main>
+<footer><div class="wrap"><span>© Phantom CLI · Até a próxima</span><span>WhatsApp: (81) 99149-8930</span></div></footer>
+
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+  // Scroll suave Lenis (fallback: scroll nativo)
+  if(window.Lenis){
+    const lenis=new Lenis({duration:1.1,smoothWheel:true});
+    (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
+  }
+  // Cursor customizado
+  const cur=document.getElementById('cur');
+  addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+  document.querySelectorAll('a,button,summary').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+  });
+  // Contador do hero
+  const el=document.getElementById('counter');let v=0;const target=12847392;
+  const t=setInterval(()=>{v+=Math.floor(target/90);if(v>=target){v=target;clearInterval(t)}el.textContent=v.toLocaleString('pt-BR')},30);
+  // Editor com digitação
+  const lines=[
+    '<span class="c">// Phantom CLI — API v2</span>',
+    '<span class="k">const</span> <span class="p">resposta</span> = <span class="k">await</span> <span class="f">gateway</span>.<span class="f">chat</span>({',
+    '  <span class="p">model:</span> <span class="s">"claude-opus-5-6"</span>,',
+    '  <span class="p">prompt:</span> <span class="s">"Crie algo extraordinário…"</span>,',
+    '  <span class="p">max_tokens:</span> <span class="n">4096</span>',
+    '});',
+    '',
+    '<span class="f">console</span>.<span class="f">log</span>(resposta.texto);',
+    '<span class="c">// → 200 OK · 184ms · 1.284 tokens</span>'
+  ];
+  const code=document.getElementById('code');let li=0;
+  function typeLine(){
+    if(li>=lines.length){code.innerHTML+='<span class="cursor"></span>';return}
+    const div=document.createElement('div');code.appendChild(div);
+    const raw=lines[li];let i=0;
+    const iv=setInterval(()=>{i+=2;div.innerHTML=raw.slice(0,i);if(i>=raw.length){clearInterval(iv);li++;setTimeout(typeLine,300)}},16);
+  }
+  setTimeout(typeLine,500);
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    navigator.clipboard&&navigator.clipboard.writeText('const resposta = await gateway.chat({ model: "claude-opus-5-6", prompt: "Crie algo extraordinário…", max_tokens: 4096 });');
+    this.textContent='✓ Copiado!';setTimeout(()=>this.textContent='⧉ Copiar código',2000);
+  });
+  const items=['OPUS 5.6 <b>● ONLINE</b>','SONNET 5.5 <b>● ONLINE</b>','FABLE 5.2 <b>● ONLINE</b>','LATÊNCIA <b>~180ms</b>','UPTIME <b>99,98%</b>','1.000 TOKENS <b>GRÁTIS</b>'];
+  const half=items.map(x=>`<span style="margin:0 28px">${x}</span>`).join('');
+  document.getElementById('ticker').innerHTML=half+half;
+  // Tilt 3D nos cards
+  document.querySelectorAll('.tilt').forEach(el=>el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`;
+  }));
+  document.querySelectorAll('.tilt').forEach(el=>el.addEventListener('mouseleave',()=>el.style.transform=''));
+  // Reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // Gráfico de latência ao vivo
+  const cv=document.getElementById('spark'),cx=cv.getContext('2d');
+  let data=Array.from({length:48},()=>170+Math.random()*40);
+  function drawSpark(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    const grad=cx.createLinearGradient(0,0,0,cv.height);grad.addColorStop(0,'rgba(255,107,26,.35)');grad.addColorStop(1,'rgba(255,107,26,0)');
+    cx.beginPath();data.forEach((v,i)=>{const x=i/(data.length-1)*cv.width,y=cv.height-((v-120)/120)*cv.height;i?cx.lineTo(x,y):cx.moveTo(x,y)});
+    cx.strokeStyle='#FF6B1A';cx.lineWidth=2;cx.stroke();
+    cx.lineTo(cv.width,cv.height);cx.lineTo(0,cv.height);cx.closePath();cx.fillStyle=grad;cx.fill();
+    document.getElementById('latNow').textContent=Math.round(data[data.length-1])+' ms';
+  }
+  setInterval(()=>{data.push(165+Math.random()*45);data.shift();drawSpark()},1200);drawSpark();
+  // Feed ao vivo
+  const feed=document.getElementById('feed');
+  const models=['opus-5.6','sonnet-5.5','fable-5.2'];
+  function pushFeed(){
+    const d=document.createElement('div');
+    d.innerHTML=`<span class="dim">${new Date().toLocaleTimeString('pt-BR')}</span> POST /v1/messages · <b>${models[Math.floor(Math.random()*3)]}</b> · <span class="ok">${150+Math.floor(Math.random()*60)}ms</span> · ${800+Math.floor(Math.random()*1800)} tokens`;
+    feed.prepend(d);while(feed.children.length>6)feed.lastChild.remove();
+  }
+  pushFeed();setInterval(pushFeed,2600);
+  // Contadores do painel
+  let tok=0,req=0;setInterval(()=>{tok+=Math.floor(Math.random()*900+200);req+=Math.floor(Math.random()*3+1);
+    document.getElementById('tokToday').textContent=tok.toLocaleString('pt-BR');
+    document.getElementById('reqToday').textContent=req.toLocaleString('pt-BR')},900);
+  setTimeout(()=>{document.getElementById('capBar').style.width='72%';document.getElementById('capTxt').textContent='72% · saudável'},600);
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+const root = document.documentElement;
+try { init(); } catch (err) { console.error(err); root.classList.remove("ready"); }
+
+function init() {
+  const mobile = matchMedia("(max-width: 760px)").matches;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TAU = Math.PI * 2;
+  const cl = x => Math.min(1, Math.max(0, x));
+  const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const noise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const fbm = (x, y) => { let s = 0, a = .5, f = 1; for (let i = 0; i < 5; i++) { s += a * noise(x * f, y * f); f *= 2; a *= .5; } return s; };
+
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const HAZE = new THREE.Color("#1c0e38");
+  scene.fog = new THREE.FogExp2(HAZE, mobile ? .034 : .043);
+  const camera = new THREE.PerspectiveCamera(mobile ? 52 : 38, innerWidth / innerHeight, .1, 400);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+
+  /* céu */
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color("#040208") }, mid: { value: HAZE }, glow: { value: new THREE.Color("#ff6b1a") } },
+    vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform vec3 top; uniform vec3 mid; uniform vec3 glow; varying vec3 vP; void main(){ float h = vP.y; vec3 c = mix(mid, top, smoothstep(-0.02, 0.5, h)); float g = pow(max(0.0, 1.0 - abs(h - 0.03) * 5.0), 3.0) * smoothstep(-0.3, 0.8, -vP.z) * 0.2; gl_FragColor = vec4(c + glow * g, 1.0); }"
+  })));
+
+  /* luzes */
+  scene.add(new THREE.HemisphereLight("#c9b8ff", "#12081f", .9));
+  const key = new THREE.DirectionalLight("#f4f0ff", 2.2); key.position.set(-5, 9, 8); scene.add(key);
+  const rim = new THREE.DirectionalLight("#8b4dff", 3.8); rim.position.set(7, 4, -9); scene.add(rim);
+  const C = V(0, 3, 0);
+  const under = new THREE.PointLight("#ff6b1a", 10, 0, 2); under.position.set(0, .9, .9); scene.add(under);
+
+  /* terreno */
+  const seg = mobile ? 110 : 170;
+  const gGeo = new THREE.PlaneGeometry(140, 140, seg, seg); gGeo.rotateX(-Math.PI / 2);
+  const gp = gGeo.attributes.position;
+  for (let i = 0; i < gp.count; i++) {
+    const x = gp.getX(i), z = gp.getZ(i), d = Math.hypot(x, z);
+    let h = (fbm(x * .08 + 7, z * .08) - .45) * 5.5 * ss(4.5, 16, d);
+    h += fbm(x * .55, z * .55) * .3 - .18;
+    h += ss(22, 55, d) * fbm(x * .03 + 3, z * .03 + 9) * 18;
+    gp.setY(i, h);
+  }
+  gGeo.computeVertexNormals();
+  scene.add(new THREE.Mesh(gGeo, new THREE.MeshStandardMaterial({ color: "#2a1750", roughness: .93, metalness: 0, flatShading: true, envMapIntensity: .12 })));
+
+  /* sombra suave */
+  const sc = document.createElement("canvas"); sc.width = sc.height = 128;
+  const sx = sc.getContext("2d"); const sg = sx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  sg.addColorStop(0, "rgba(0,0,0,.85)"); sg.addColorStop(1, "rgba(0,0,0,0)"); sx.fillStyle = sg; sx.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .16; scene.add(shadow);
+
+  /* base do palco: anéis planos no chão */
+  const base = new THREE.Group();
+  base.position.y = .12; scene.add(base);
+  for (const [radius, width, opacity] of [[2.55, .025, .58], [2.8, .011, .35], [3.12, .014, .22]]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, width, 8, 100), new THREE.MeshBasicMaterial({
+      color: "#b78cff", opacity, transparent: true, depthWrite: false
+    }));
+    ring.rotation.x = -Math.PI / 2; base.add(ring);
+  }
+
+  /* o mascote do Claude: caixa laranja com olhinhos > <, braços e perninhas, segurando a telinha */
+  const G = mobile ? .14 : .115, SC = 1.2;
+  const slab = (x, y, z, cx, cy, cz, hx, hy, hz) => Math.max(Math.max(Math.abs(x - cx) - hx, Math.abs(z - cz) - hz), Math.max(-(y - cy) - hy, (y - cy) - hy));
+  const sdf = (x, y, z) => {
+    let d = slab(x, y, z, 0, .25, 0, 1.0, .8, .55); // corpo: caixa de -0.55 a 1.05
+    for (const lx of [-.65, .65]) for (const lz of [-.28, .28]) d = Math.min(d, slab(x, y, z, lx, -.95, lz, .13, .4, .13)); // 4 perninhas
+    for (const ax of [-1.15, 1.15]) d = Math.min(d, slab(x, y, z, ax, .6, 0, .18, .25, .18)); // braços curtos
+    return d;
+  };
+  const segDist = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy; const t = l2 ? cl(((px - ax) * dx + (py - ay) * dy) / l2, 0, 1) : 0; return Math.hypot(px - (ax + t * dx), py - (ay + t * dy)); };
+  const isEye = (x, y, z) => {
+    if (z <= .4) return false;
+    const ey = .45;
+    for (const [ex, s] of [[-.38, -1], [.38, 1]]) { // s=-1: ">" (ponta pra direita), s=1: "<"
+      const u = x - ex, v = y - ey;
+      if (segDist(u, v, s * .22, .18, 0, 0) < .11 || segDist(u, v, 0, 0, s * .22, -.18) < .11) return true;
+    }
+    return false;
+  };
+  const cTop = new THREE.Color("#ffc9a3"), cLow = new THREE.Color("#d96f3a"), cEye = new THREE.Color("#1a0f0a"), cOr = new THREE.Color("#ff6b1a"), tmpC = new THREE.Color();
+  const vox = [];
+  for (let x = -1.4; x <= 1.4; x += G) for (let y = -1.45; y <= 1.15; y += G) for (let z = -0.7; z <= 0.7; z += G) {
+    const d = sdf(x, y, z);
+    if (d > 0 || d < -G * 1.05) continue;
+    const eye = isEye(x, y, z);
+    const dir = V(x + (Math.random() - .5) * .6, (y - .1) * .8 + (Math.random() - .3) * .6, z + (Math.random() - .5) * .6).normalize();
+    let col;
+    if (eye) col = cEye;
+    else if (Math.random() < .025) col = cOr;
+    else col = tmpC.copy(cTop).lerp(cLow, ss(.3, -1.7, y) * .85 + Math.random() * .08).clone();
+    vox.push({ x: x * SC, y: y * SC, z: z * SC, ly: y, th: Math.atan2(z, x), eye, dir, col,
+      axis: V(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize(),
+      k: .6 + Math.random() * 1.8, ph: Math.random() * TAU, cur: V(0, 0, 0) });
+  }
+  const mascot = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, .14), new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: .42, metalness: 0, clearcoat: .5, clearcoatRoughness: .3, iridescence: .25, iridescenceIOR: 1.3, emissive: "#ff6b1a", emissiveIntensity: .04, envMapIntensity: .22 }), vox.length);
+  vox.forEach((v, i) => mascot.setColorAt(i, v.col));
+  scene.add(mascot);
+
+  const dummy = new THREE.Object3D(), tq = new THREE.Quaternion(), rq = new THREE.Quaternion(), vs = G * SC * 1.02;
+  const rig = new THREE.Group(); scene.add(rig);
+  const lp = V(0, 0, 0);
+  const eyeIdx = [];
+  vox.forEach((v, i) => { if (v.eye) eyeIdx.push(i); });
+  const cGlow = new THREE.Color("#ff6b1a").multiplyScalar(4), wc = new THREE.Color();
+  const look = new THREE.Vector2();
+  let glow = 0;
+  function updateMascot(ex, time) {
+    const bob = Math.sin(time * 1.1) * .16;
+    rig.position.set(0, C.y + bob, 0);
+    rig.rotation.set(-look.y * .12, Math.sin(time * .4) * .12 + look.x * .22, Math.sin(time * .7) * .04);
+    rig.updateMatrixWorld();
+    rq.copy(rig.quaternion);
+    vox.forEach((v, i) => {
+      lp.set(v.x, v.y, v.z);
+      if (v.ly < -.5) { const w = (-.5 - v.ly) * .1 * SC; lp.x += Math.sin(time * 2.2 + v.th * 3 + v.ly * 3) * w; lp.z += Math.cos(time * 2 + v.th * 3 + v.ly * 3) * w; }
+      const e = ex * v.k;
+      v.cur.copy(lp).applyMatrix4(rig.matrixWorld).addScaledVector(v.dir, e * 1.9);
+      v.cur.y += Math.sin(time * .9 + v.ph) * .08 * ex;
+      tq.setFromAxisAngle(v.axis, e * 1.1 + Math.sin(time * .6 + v.ph) * .05 * ex);
+      dummy.position.copy(v.cur); dummy.quaternion.copy(rq).premultiply(tq); dummy.scale.setScalar(vs);
+      dummy.updateMatrix(); mascot.setMatrixAt(i, dummy.matrix);
+    });
+    mascot.instanceMatrix.needsUpdate = true;
+    wc.copy(cEye).lerp(cGlow, glow);
+    eyeIdx.forEach(i => mascot.setColorAt(i, wc));
+    mascot.instanceColor.needsUpdate = true;
+    shadow.scale.setScalar(Math.max(.4, 1 - bob * .8 - ex * .4)); shadow.material.opacity = cl(.9 - ex * .6);
+  }
+
+  /* Telinha do mascote: "haxcode" */
+  const scr = document.createElement("canvas"); scr.width = 256; scr.height = 160;
+  const scx = scr.getContext("2d"), scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace;
+  function drawScreen(blink) {
+    scx.fillStyle = "#0d0916"; scx.fillRect(0, 0, 256, 160);
+    scx.strokeStyle = "#ff6b1a"; scx.lineWidth = 6; scx.strokeRect(3, 3, 250, 154);
+    scx.font = "800 44px 'Archivo', sans-serif"; scx.fillStyle = "#ff9c69"; scx.fillText("haxcode", 22, 78);
+    if (blink) scx.fillRect(22, 88, 17, 30);
+    scrTex.needsUpdate = true;
+  }
+  drawScreen(true);
+  if (document.fonts) document.fonts.ready.then(() => drawScreen(true));
+  const held = new THREE.Group(); rig.add(held);
+  const box = new THREE.Mesh(new RoundedBoxGeometry(1.35, .89, .14, 2, .05), new THREE.MeshStandardMaterial({ color: "#1b1230", roughness: .45, envMapIntensity: .6 }));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.25, .78), new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false }));
+  box.position.z = -.08; held.add(box, screen);
+  held.position.set(0, .05, 1.35); held.rotation.x = -.12;
+  const handMat = new THREE.MeshPhysicalMaterial({ color: "#ff9c69", roughness: .42, clearcoat: .5, envMapIntensity: .22 });
+  const hands = [-1, 1].map(sd => { const h = new THREE.Mesh(new RoundedBoxGeometry(.42, .42, .42, 2, .12), handMat); rig.add(h); h.userData.sd = sd; return h; });
+
+  /* requisições: linhas de luz que chegam até o mascote */
+  const NP = mobile ? 10 : 18, SEG = 100, tgt = V(0, 3.0, 1.5);
+  const lpPos = [], lpU = [], lpS = [];
+  for (let k = 0; k < NP; k++) {
+    const a = k / NP * TAU + Math.random() * .3, R = 15 + Math.random() * 10;
+    const st = V(Math.cos(a) * R, .4 + Math.random() * 7, Math.sin(a) * R);
+    const m1 = st.clone().multiplyScalar(.55); m1.y = 1 + Math.random() * 6;
+    const m2 = tgt.clone().add(V((Math.random() - .5) * 5, (Math.random() - .3) * 2.5, 2.6 + Math.random() * 2.4));
+    const pts = new THREE.CatmullRomCurve3([st, m1, m2, tgt]).getPoints(SEG), s = Math.random();
+    for (let i = 0; i < SEG; i++) { lpPos.push(...pts[i].toArray(), ...pts[i + 1].toArray()); lpU.push(i / SEG, (i + 1) / SEG); lpS.push(s, s); }
+  }
+  const lGeo = new THREE.BufferGeometry();
+  lGeo.setAttribute("position", new THREE.Float32BufferAttribute(lpPos, 3));
+  lGeo.setAttribute("u", new THREE.Float32BufferAttribute(lpU, 1));
+  lGeo.setAttribute("s", new THREE.Float32BufferAttribute(lpS, 1));
+  const lMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uT: { value: 0 }, uF: { value: 1 }, cA: { value: new THREE.Color("#ff6b1a") }, cB: { value: new THREE.Color("#8b5cff") } },
+    vertexShader: "attribute float u; attribute float s; varying float vU; varying float vS; void main(){ vU = u; vS = s; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform float uT; uniform float uF; uniform vec3 cA; uniform vec3 cB; varying float vU; varying float vS; void main(){ float h = fract(uT * (0.13 + vS * 0.12) + vS * 7.0); float d = h - vU; float tail = d >= 0.0 ? exp(-d * 16.0) : 0.0; float base = 0.06 * smoothstep(0.0, 0.3, vU); gl_FragColor = vec4((cB * base + cA * 2.4 * tail) * uF, 1.0); }"
+  });
+  scene.add(new THREE.LineSegments(lGeo, lMat));
+
+  /* poeira */
+  const dc = document.createElement("canvas"); dc.width = dc.height = 64;
+  const dx = dc.getContext("2d"); const dg = dx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  dg.addColorStop(0, "rgba(255,255,255,1)"); dg.addColorStop(.35, "rgba(255,255,255,.55)"); dg.addColorStop(1, "rgba(255,255,255,0)");
+  dx.fillStyle = dg; dx.fillRect(0, 0, 64, 64);
+  const DN = mobile ? 900 : 1600, dp = new Float32Array(DN * 3);
+  for (let i = 0; i < DN; i++) { dp[i * 3] = (Math.random() - .5) * 50; dp[i * 3 + 1] = Math.random() * 11; dp[i * 3 + 2] = (Math.random() - .5) * 50; }
+  const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ size: .05, map: new THREE.CanvasTexture(dc), color: "#e9e1ff", transparent: true, opacity: .5, depthWrite: false }));
+  scene.add(dust);
+
+  /* pós: brilho, aberração de cor, vinheta e glitch */
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), mobile ? .5 : .55, .45, .9));
+  const fx = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uAmt: { value: .003 }, uG: { value: 0 }, uT: { value: 0 } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform sampler2D tDiffuse; uniform float uAmt; uniform float uG; uniform float uT; varying vec2 vUv; float h(float n){ return fract(sin(n) * 43758.5453); } void main(){ vec2 uv = vUv; float row = floor(uv.y * 46.0); float on = step(0.9, h(row + floor(uT * 26.0))) * uG; uv.x += on * (h(row * 3.1 + floor(uT * 26.0)) - 0.5) * 0.09; vec2 d = uv - 0.5; vec2 o = d * (uAmt + uG * 0.025) * (1.0 + dot(d, d) * 4.0); vec3 c = vec3(texture2D(tDiffuse, uv + o).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - o).b); c *= mix(0.62, 1.0, smoothstep(0.95, 0.3, length(d * vec2(1.1, 1.0)))); gl_FragColor = vec4(c, 1.0); }"
+  });
+  composer.addPass(fx);
+  composer.addPass(new OutputPass());
+
+  const mouse = new THREE.Vector2(), mT = new THREE.Vector2();
+  addEventListener("pointermove", e => { mT.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); }, { passive: true });
+  addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight);
+  });
+
+  const clock = new THREE.Clock();
+  let time = 0;
+  function frame() {
+    requestAnimationFrame(frame);
+    const dt = Math.min(clock.getDelta(), .05), mv = calm ? 0 : 1;
+    time += dt * mv;
+    mouse.lerp(mT, Math.min(1, dt * 3));
+    look.lerp(mT, Math.min(1, dt * 4));
+    const angle = 0;
+    const radius = 13.5;
+    camera.position.set(Math.sin(angle) * radius + mouse.x * .32 * mv,
+      4.2 + mouse.y * .18 * mv, Math.cos(angle) * radius);
+    camera.lookAt(C);
+    glow += ((.35 + .2 * Math.sin(time * 1.3)) - glow) * Math.min(1, dt * 6);
+    updateMascot(.02 + Math.sin(time * .3) * .008, time);
+    held.scale.setScalar(1); held.position.y = .05 + Math.sin(time * 2) * .05;
+    hands.forEach(h => {
+      const sd = h.userData.sd;
+      h.position.set(sd * .78, .05 + Math.sin(time * 2 + sd) * .05, 1.35);
+      h.rotation.set(-.12, 0, sd * .15);
+    });
+    lMat.uniforms.uT.value = time;
+    dust.rotation.y = time * .005;
+    fx.uniforms.uT.value = time;
+    composer.render();
+  }
+  frame();
+  root.classList.add("ready");
+}
+</script>
+</body>
+</html>
