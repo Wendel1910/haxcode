@@ -331,7 +331,7 @@ footer a:hover{color:#fff}
 <details><summary>Posso escolher o modelo?</summary><p>Sim. Você escolhe o modelo em cada chamada, e o modelo que respondeu vem no cabeçalho <code>x-model-used</code>. Nunca trocamos o modelo por baixo dos panos.</p></details>
 <details><summary>Como funciona o pagamento?</summary><p>Pix. Assim que o pagamento é confirmado, o saldo é liberado na sua conta. Se algo não for liberado, fale com o suporte informando o número do pedido.</p></details>
 <details><summary>Perdi minha chave. E agora?</summary><p>No painel você gera uma nova chave. A antiga deixa de funcionar e o saldo é mantido.</p></details>
-<details><summary>Posso ter mais de uma chave?</summary><p>Sim. Crie chaves nomeadas no painel (ex.: “projeto X”, “trabalho”) e defina limites individuais para cada uma. Compras creditam a chave mais recente.</p></details>
+<details><summary>Quantas chaves eu tenho?</summary><p>Uma por conta. Para trocar, use “Nova chave” no painel: a antiga para de funcionar e o saldo é mantido.</p></details>
 <details><summary>Os tokens vencem?</summary><p>Pacotes sem validade não vencem. Alguns pacotes têm validade em dias, indicada na descrição — nesse caso, o saldo expira e a chave para de responder.</p></details>
 <details><summary>Funciona em outras ferramentas além do Claude Code?</summary><p>Sim: qualquer app que fale a API da Anthropic (Claude Desktop, SDKs, scripts) funciona apontando <code>ANTHROPIC_BASE_URL</code> para o nosso endereço e usando a sua chave.</p></details>
 <details><summary>Vocês emitem nota fiscal?</summary><p>Sim, sob demanda. Peça pelo contato do site informando o número do pedido e seus dados.</p></details>
@@ -734,15 +734,13 @@ main{padding:28px 0 80px}main h2{font-size:24px;letter-spacing:-.02em;margin:0 0
  <div class="card lg"><div class="hd"><h3>Logs de uso</h3><div class="mut" style="font-size:13px">Horário de Brasília · chamadas mais recentes</div></div><div id="logs"></div></div>
 </div>
 <div class="tab" id="t-key">
- <div class="card" style="padding:28px"><h2 style="font-size:28px">Suas chaves</h2>
- <p class="mut" style="margin:6px 0 18px;font-size:14px">Cada chave tem saldo e limites próprios. Compras creditam a chave mais recente. A chave completa só aparece logo após criar ou rotacionar.</p>
- <div id="keysWrap"></div>
- <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:18px"><h3 style="font-size:18px;margin-bottom:12px">Nova chave</h3>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><div><label>Nome (ex.: projeto X, trabalho)</label><input id="nkName" placeholder="projeto X"></div><div><label>Limite diário (opcional)</label><input id="nkDaily" type="number" placeholder="vazio = sem limite"></div><div><label>Requisições/min (opcional)</label><input id="nkRpm" type="number" placeholder="vazio = padrão"></div><div><label>Limite da janela (opcional)</label><input id="nkWin" type="number" placeholder="vazio = padrão"></div></div>
- <button class="btn" style="margin-top:14px" onclick="newKey()">Criar chave</button></div>
+ <div class="card" style="padding:28px"><h2 style="font-size:28px">Chave</h2>
+ <div class="kg"><div><label>Chave de acesso</label><div class="kr"><code id="kv">sem chave</code><button class="btn ghost sm ic" id="eye" onclick="eye()" title="Mostrar">&#128065;</button><button class="btn ghost sm ic" onclick="copyKey()" title="Copiar">&#10064;</button></div><p class="mut" style="font-size:12px;margin-top:8px" id="kh">Sua chave é individual. Mantenha-a em segredo.</p></div>
+ <div><label>Endereço da API</label><div class="kr"><code id="ku"></code><button class="btn ghost sm ic" onclick="copy(origin)" title="Copiar">&#10064;</button></div></div></div>
  <details style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px"><summary style="cursor:pointer;font-weight:700">Configurar no terminal</summary>
  <div class="mut" style="font-size:12.5px;margin:14px 0 6px">Mac, Linux e WSL</div><div class="cmd" id="c1"></div>
- <div class="mut" style="font-size:12.5px;margin:14px 0 6px">Windows (PowerShell)</div><div class="cmd" id="c2"></div></details></div>
+ <div class="mut" style="font-size:12.5px;margin:14px 0 6px">Windows (PowerShell)</div><div class="cmd" id="c2"></div></details>
+ <p class="mut" style="margin-top:16px;font-size:14px">Perdeu a chave? <a href="#" style="color:var(--sun)" onclick="rot();return false">Gerar uma nova</a>. A antiga deixa de funcionar e o saldo continua.</p></div></div>
  <div class="card" style="margin-top:14px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h2 style="font-size:24px;margin-bottom:6px">Como testar</h2><p class="mut">Depois de configurar, rode <code>claude</code> no terminal. Cada chamada aparece em Consumo.</p></div><button class="btn ghost" onclick="tab('use')">Ver consumo</button></div>
 </div>
 <div class="tab" id="t-buy">
@@ -754,14 +752,8 @@ const compact=n=>n>=1e9?(n/1e9).toLocaleString('pt-BR',{maximumFractionDigits:1}
 const when=t=>new Date(t).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const ago=t=>{if(!t)return 'nunca';const s=(Date.now()-t)/1000;if(s<60)return 'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';return Math.floor(s/86400)+' d'};
 let FK=null,MK='',shown=false;const origin=location.origin;
-function renderKeys(){
-  const ks=S.keys||[];
-  $('keysWrap').innerHTML=ks.length?ks.map(k=>'<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px"><div style="flex:1;min-width:200px"><b>'+esc(k.name||'Chave')+'</b> <span class="mut mono" style="font-size:12.5px">'+esc(k.prefix||'')+'…'+esc(k.last4||'')+'</span>'+(k.revoked?' <span class="badge bad">revogada</span>':k.balance<=0?' <span class="badge warn">sem saldo</span>':' <span class="badge ok">ativa</span>')+'<div class="mut" style="font-size:12.5px;margin-top:4px">Saldo: '+f(k.balance)+' tokens'+(k.expires_at?' · válido até '+dd(k.expires_at):'')+(k.daily_limit?' · limite diário '+f(k.daily_limit):'')+(k.rpm_limit?' · '+k.rpm_limit+'/min':'')+(k.win_limit?' · janela '+f(k.win_limit):'')+(k.last_seen?' · último uso '+ago(k.last_seen):'')+'</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" onclick="keyRotate('+k.id+')">Nova chave</button><button class="btn ghost sm" onclick="keyLimits('+k.id+')">Limites</button><button class="btn ghost sm" onclick="keyRevoke('+k.id+','+(k.revoked?0:1)+')">'+(k.revoked?'Reativar':'Revogar')+'</button></div></div>').join(''):'<p class="mut">Você ainda não tem chaves. Compre um pacote ou crie uma abaixo.</p>';
-}
-async function newKey(){const r=await J('/api/c/keys',{name:$('nkName').value,daily_limit:$('nkDaily').value,rpm_limit:$('nkRpm').value,win_limit:$('nkWin').value});if(!r.ok){toast(r.d.error?.message||'Erro',1);return}FK=r.d.key;load()}
-async function keyRotate(id){if(!confirm('A chave atual vai parar de funcionar. Continuar?'))return;const r=await J('/api/c/keys/'+id+'/rotate',{});if(r.ok)FK=r.d.key;load()}
-async function keyRevoke(id,rev){await J('/api/c/keys/'+id+'/revoke',{revoked:rev});load()}
-async function keyLimits(id){const k=(S.keys||[]).find(x=>x.id==id);const a=prompt('Limite diário de tokens (vazio = sem limite):',k.daily_limit||'');if(a===null)return;const b=prompt('Requisições por minuto (vazio = padrão global):',k.rpm_limit||'');if(b===null)return;const c=prompt('Limite de tokens de entrada na janela (vazio = padrão global):',k.win_limit||'');if(c===null)return;await J('/api/c/keys/'+id+'/limits',{daily_limit:a,rpm_limit:b,win_limit:c});toast('Limites salvos');load()}
+function eye(){if(!FK){toast('Por segurança só guardamos o hash. Gere uma nova chave para ver o valor completo.',true);return}shown=!shown;$('kv').textContent=shown?FK:MK}
+function copyKey(){if(!FK){toast('A chave completa só aparece logo após a compra ou ao gerar uma nova.',true);return}copy(FK)}
 let U=null,S=null,mode='sold',T=null;
 function tab(t){document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id=='t-'+t));history.replaceState(null,'','#'+t)}
 document.querySelectorAll('#tabs a').forEach(a=>a.onclick=()=>tab(a.dataset.t));
@@ -799,7 +791,7 @@ async function load(){
   const r=await fetch('/api/c/me');if(r.status==401){location='/';return}
   S=await r.json();const s=S;$('who').textContent=s.name;
   $('once').innerHTML=s.key_once?'<div class="card hl" style="margin-bottom:18px"><b>Sua chave de acesso</b><span class="mut"> · copie agora, ela não será mostrada de novo</span><div class="key" style="margin-top:12px"><code>'+esc(s.key_once)+'</code><button class="btn sm" onclick="copy(\\''+esc(s.key_once)+'\\')">Copiar</button><button class="btn ghost sm" onclick="ack()">Já copiei</button></div></div>':'';
-  cmds(s.key_once);FK=s.key_once||null;shown=false;renderKeys();
+  cmds(s.key_once);FK=s.key_once||null;shown=false;$('kv').textContent=s.key_prefix?s.key_prefix+'••••••••••••••••'+(s.key_last4||''):'sem chave: compre um pacote';$('ku').textContent=origin;
   const ex=s.expires_at&&s.expires_at<Date.now();
   $('st').className='badge '+(!s.key_prefix?'warn':s.balance<=0||ex?'bad':'ok');$('st').textContent=!s.key_prefix?'Sem pacote':ex?'Pacote expirado':s.balance<=0?'Saldo esgotado':'Acesso ativo';
   U=s.key_prefix?await fetch('/api/c/usage').then(x=>x.json()):{days:[],logs:[],total_bought:0};
