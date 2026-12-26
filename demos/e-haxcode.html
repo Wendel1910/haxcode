@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haxcode · Tokens Claude — Demo completa</title>
+<meta name="description" content="Demo completa do site Haxcode: tokens de Claude direto no seu Claude Code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<style>
+:root{
+  --bg:#0A0C0E;--bg2:#11151A;--card:#11151A;--card2:#161B21;--line:#23272E;--line2:#2E343D;
+  --txt:#F4F1EA;--mut:#9AA3AB;--a:#FF5A1F;--a2:#FF7A3D;--b:#FF5A1F;--b2:#FF7A3D;--sun:#F4F1EA;
+  --ok:#34d399;--warn:#fbbf24;--bad:#ff6b7a;
+  --display:"Archivo",ui-sans-serif,system-ui,sans-serif;
+  --sans:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.6 var(--sans);background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 85% -10%,#FF5A1F26,transparent 60%),
+  radial-gradient(700px 420px at -10% 35%,#FF5A1F14,transparent 60%),
+  radial-gradient(600px 400px at 50% 110%,#FF5A1F1A,transparent 60%)}
+a{color:inherit;text-decoration:none}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;font-weight:800;line-height:1.08}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.lead{color:var(--mut);margin:14px auto 44px;max-width:580px;font-size:16.5px;text-align:center}
+section{padding:84px 0;position:relative;z-index:1}
+input,select,textarea{font:inherit;color:var(--txt);background:#11151A;border:1.5px solid var(--line2);border-radius:12px;padding:11px 14px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px #FF5A1F33}
+label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 6px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 22px;cursor:pointer;color:#fff;background:var(--a);box-shadow:0 10px 28px -10px #FF5A1F66;transition:transform .15s var(--ease),filter .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 16px 36px -10px #FF5A1F99}
+.btn:active{transform:translateY(0)}
+.btn.lg{padding:15px 30px;font-size:16px}
+.btn.sm{padding:7px 15px;font-size:13px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line2);box-shadow:none;color:var(--txt)}
+.btn.ghost:hover{background:#ffffff0d;border-color:var(--a2);filter:none}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.card{background:linear-gradient(180deg,#ffffff08,transparent 40%),var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 40px -28px #000}
+.card:hover{border-color:var(--line2)}
+.grad{color:var(--txt)}
+em.grad{color:var(--b2)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:#1C130C;color:var(--sun);border:1px solid #FF5A1F55}
+.badge.ok{background:#0f3a2b;color:var(--ok);border-color:#34d39955}
+.badge.warn{background:#2e2a08;color:var(--warn);border-color:#fbbf2455}
+.badge.bad{background:#3d1514;color:var(--bad);border-color:#ff6b7a55}
+code,.mono{font-family:var(--mono);font-size:13px}
+code{background:#11151A;border:1px solid var(--line);padding:2px 7px;border-radius:7px;word-break:break-all;color:#F4F1EA}
+table{width:100%;border-collapse:collapse}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700;text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--line)}
+td{padding:12px;border-bottom:1px solid #23272E;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.bar{height:10px;background:#23272E;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--sun));border-radius:99px;transition:width .6s var(--ease)}
+.toast{position:fixed;bottom:22px;right:22px;background:#11151A;color:#fff;border:1.5px solid var(--a);padding:12px 18px;border-radius:14px;z-index:99;box-shadow:0 14px 40px -10px #000;display:none;font-weight:600;animation:pop .25s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+::selection{background:var(--a);color:#fff}
+::-webkit-scrollbar{height:9px;width:9px}::-webkit-scrollbar-thumb{background:#2E343D;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+.logo{font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:-.03em;text-transform:uppercase;display:flex;align-items:center;gap:11px}
+.logo i{width:32px;height:32px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='8' y='8' width='496' height='496' rx='112' fill='%2311151A'/%3E%3Crect x='8' y='8' width='496' height='496' rx='112' fill='none' stroke='%2323272E' stroke-width='4'/%3E%3Crect x='112' y='112' width='60' height='288' rx='12' fill='%23F4F1EA'/%3E%3Crect x='340' y='112' width='60' height='288' rx='12' fill='%23F4F1EA'/%3E%3Cpath d='M208 208 L288 256 L208 304' fill='none' stroke='%23FF5A1F' stroke-width='44' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='208' y='368' width='112' height='26' rx='6' fill='%23FF5A1F'/%3E%3C/svg%3E") center/contain no-repeat}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.cur,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;display:none}
+.cur{width:8px;height:8px;background:var(--b);transform:translate(-50%,-50%)}
+.cur-ring{width:36px;height:36px;border:1.5px solid #FF5A1F99;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
+.cur-ring.big{width:58px;height:58px;border-color:var(--b2)}
+@media(pointer:fine){.cur,.cur-ring{display:block}}
+.grain{position:fixed;inset:-100px;z-index:3;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-30px,20px)}40%{transform:translate(20px,-30px)}60%{transform:translate(-20px,-20px)}80%{transform:translate(30px,30px)}}
+/* nav + hero */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;background:#0A0C0EB8;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff0d}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.links{display:flex;gap:28px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--mut)}
+.links a{transition:color .2s}.links a:hover{color:var(--b2)}
+.hero{position:relative;padding:168px 0 60px;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.4s ease}
+#gl.ready{opacity:1}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hud{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--b2);display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.hud:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 12px var(--b);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(44px,5.6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:900}
+h1 .grad{font-style:normal}
+.sub{margin:24px 0 32px;color:var(--mut);font-size:17px;line-height:1.65;max-width:520px}
+.sub code{font-size:14px;color:var(--b2);background:#FF5A1F14;border-color:#FF5A1F33}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.cta .btn.lg{box-shadow:0 14px 36px -10px #FF5A1F88}
+.cta .btn.lg:hover{box-shadow:0 18px 44px -10px #FF5A1Fbb}
+.hero .note{margin-top:18px;font-size:13.5px;color:var(--mut);font-family:var(--mono)}
+.stats{display:flex;gap:38px;margin-top:52px;flex-wrap:wrap}
+.stat b{font-family:var(--mono);font-size:20px;color:var(--b2);display:block;font-weight:700}
+.stat span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.term{background:#11151AE6;backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 70px #FF5A1F33;position:relative}
+.term .h{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:#ffffff05;font-family:var(--mono);font-size:12px;color:var(--mut)}
+.term .h b{width:11px;height:11px;border-radius:50%;background:#23272E}
+.term .h b:nth-child(1){background:#ff5f57}.term .h b:nth-child(2){background:#febc2e}.term .h b:nth-child(3){background:#28c840}
+.term .h .right{margin-left:auto;color:var(--ok);font-weight:600}
+.term pre{padding:20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.9;min-height:270px;white-space:pre-wrap;word-break:break-all;color:#C9CDD2}
+.term .c{color:#6B747E}.term .g{color:#7ee0b0}.term .p{color:#F4F1EA}.term .o{color:var(--b2)}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--b);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.term .copy{margin:0 22px 20px;width:calc(100% - 44px)}
+.chips{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11.5px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:#FF5A1F14;color:var(--sun)}
+.chip b{color:var(--ok)}
+.ticker{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2}
+.ticker-track{display:inline-block;animation:marquee 28s linear infinite;font-family:var(--mono);font-size:13px;color:var(--mut)}
+.ticker-track b{color:var(--b2);font-weight:700}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.step b{display:flex;width:44px;height:44px;border-radius:13px;align-items:center;justify-content:center;background:var(--a);color:#fff;font-family:var(--mono);font-size:17px;margin-bottom:16px;box-shadow:0 8px 22px -8px #FF5A1Faa}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--mut);font-size:14.5px}
+.pk{display:flex;flex-direction:column;gap:6px;position:relative;transition:transform .2s var(--ease),border-color .2s;transform-style:preserve-3d;will-change:transform}
+.pk:hover{transform:translateY(-5px);border-color:var(--a2)}
+.pk .t{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.pk .big{font-family:var(--display);font-size:clamp(26px,4vw,34px);font-weight:900;letter-spacing:-.03em;margin-top:6px}
+.pk .big small{font-size:15px;font-weight:500;color:var(--mut)}
+.pk .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.pk ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:9px;color:#C9CDD2;font-size:14px}
+.pk li:before{content:"✓";color:var(--ok);margin-right:9px;font-weight:700}
+.pk .btn{margin-top:auto}
+.pk .save{display:inline-block;align-self:flex-start;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ok);background:#34d3991a;border:1px solid #34d39944;padding:4px 11px;border-radius:99px}
+.pk .per{font-size:14px;color:var(--mut)}
+.pk.hot{transform:scale(1.05);z-index:2;padding:30px 26px;background:linear-gradient(160deg,#1C130C,#11151A 45%,var(--card));border:2px solid var(--b);box-shadow:0 30px 70px -20px #FF5A1F99,0 0 0 6px #FF5A1F22}
+.pk.hot:hover{transform:scale(1.06) translateY(-3px)}
+.pk.hot .big{color:var(--txt)}
+.pk.hot .tag{background:var(--b);color:#fff;border:0}
+.pk.hot:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--a),var(--b));border-radius:20px 20px 0 0}
+.models td:first-child{font-weight:600}
+.mx{display:inline-block;padding:4px 11px;border-radius:8px;background:#FF5A1F22;color:var(--sun);font-weight:700;font-family:var(--mono);font-size:12.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:10px;transition:border-color .2s}
+details:hover{border-color:var(--line2)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:"+";color:var(--b2);font-family:var(--mono)}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:12px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.calc .out{grid-column:1/-1;background:linear-gradient(120deg,#FF5A1F22,#FF5A1F12);border:1px solid #FF5A1F55;border-radius:16px;padding:22px}
+.calc .out b{font-family:var(--display);font-size:22px}
+.calc .out .mut{font-size:14px;margin-top:6px}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.testi blockquote{margin:0;font-size:15.5px;line-height:1.65}
+.testi .who{margin-top:16px;font-size:14px}
+.testi .who b{display:block}
+.guarantee{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.guarantee .ic{font-size:36px;line-height:1}
+.guarantee h2{text-align:left;font-size:clamp(24px,3vw,32px)}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:14px;position:relative;z-index:1}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:#fff}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.links{display:none}.hero{padding-top:120px}.stats{gap:24px}}
+/* apps / compatibilidade */
+.apps{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.apps h2{text-align:left;font-size:clamp(36px,4.4vw,56px)}
+.apps h2 em{font-style:italic}
+.apps .sub2{color:var(--mut);font-size:16.5px;line-height:1.65;margin:20px 0 28px;max-width:480px}
+.checklist{list-style:none;padding:0;display:grid;gap:16px;margin-bottom:32px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55}
+.checklist .ck{flex:none;width:22px;height:22px;border-radius:50%;background:#FF5A1F1F;border:1px solid #FF5A1F66;color:var(--b2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.code-card{background:#11151A;border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -20px #000,0 0 60px #FF5A1F33;transition:box-shadow .3s}
+.code-card.flash{box-shadow:0 0 0 3px var(--b),0 30px 70px -20px #000}
+.code-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#ffffff05}
+.code-head b{width:11px;height:11px;border-radius:50%;background:#23272E;flex:none}
+.code-head b:nth-child(1){background:#ff5f57}.code-head b:nth-child(2){background:#febc2e}.code-head b:nth-child(3){background:#28c840}
+.code-tabs{display:flex;gap:4px;margin-left:10px}
+.code-tabs button{background:transparent;border:0;color:var(--mut);font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.15s}
+.code-tabs button:hover{color:#fff}
+.code-tabs button.on{background:#ffffff12;color:#fff}
+.code-meta{margin-left:auto;display:flex;gap:8px;align-items:center}
+.ok200{font-family:var(--mono);font-size:11.5px;color:var(--ok);border:1px solid #34d39944;background:#34d39914;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.copy-btn{background:transparent;border:1px solid var(--line2);color:var(--txt);font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.15s;white-space:nowrap}
+.copy-btn:hover{border-color:var(--a2);background:#ffffff08}
+.code-body{padding:20px 22px;font-family:var(--mono);font-size:13px;line-height:1.85;overflow-x:auto;white-space:pre;color:#C9CDD2;min-height:280px}
+.code-body .tk{color:#FF7A3D}.code-body .st{color:#7ee0b0}.code-body .nm{color:var(--b2)}.code-body .fn{color:var(--txt)}.code-body .cm{color:#6B747E}
+.ep-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ep-card{padding:16px 18px}
+.ep-card .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono);margin-bottom:8px}
+.ep-card code{font-size:13.5px;color:var(--sun);background:none;border:0;padding:0}
+@media(max-width:900px){.apps{grid-template-columns:1fr}.ep-cards{grid-template-columns:1fr}}
+/* painel ao vivo */
+.dash-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:36px}
+.glass h3{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin-bottom:16px;display:flex;justify-content:space-between;gap:10px}
+.glass h3 i{font-style:normal;color:var(--ok);animation:blink 1.6s infinite}
+#spark{width:100%;height:150px;display:block}
+.feed{font-family:var(--mono);font-size:12.5px;line-height:2;color:#C9CDD2;min-height:150px;overflow:hidden}
+.feed b{color:var(--b2)}.feed .ok{color:var(--ok)}.feed .dim{color:#6B747E}
+.meter{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:10px 0 18px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b));width:0;transition:width 1.2s var(--ease)}
+.kv{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}.kv b{color:var(--b2)}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="nav"><div class="wrap"><a class="logo" href="#"><i></i><span>Haxcode</span></a>
+<div class="links"><a href="#pacotes">PACOTES</a><a href="#como">COMO FUNCIONA</a><a href="#modelos">MODELOS</a><a href="#calculadora">CALCULADORA</a><a href="#faq">DÚVIDAS</a><a href="#ao-vivo">STATUS</a></div>
+<div><button class="btn ghost sm" onclick="toast('Demo: aqui você faria login')">Entrar</button> <button class="btn sm" onclick="toast('Demo: aqui você criaria sua conta')">Criar conta</button></div></div></div>
+
+<div class="hero"><div class="wrap"><div>
+<span class="hud">Opus 5.6 · Sonnet 5.5 · Fable 5.2 — online</span>
+<h1 class="grad">Tokens de Claude direto no seu Claude Code</h1>
+<p class="sub">Compre um pacote, receba a sua chave em minutos e use Opus e Fable com saldo que você acompanha em tempo real.</p>
+<div class="cta"><a class="btn lg" href="#pacotes">Ver pacotes</a><button class="btn lg ghost" onclick="toast('Demo: aqui você criaria sua conta grátis')">Criar conta grátis</button></div>
+<p class="note">PIX com liberação automática · painel de consumo em tempo real</p>
+<div class="stats">
+<div class="stat"><b>3</b><span>modelos ativos</span></div>
+<div class="stat"><b>100M+</b><span>tokens por pacote</span></div>
+<div class="stat"><b>~1 min</b><span>do Pix à chave</span></div>
+</div></div>
+<div>
+<div class="term"><div class="h"><b></b><b></b><b></b><span>haxcode — terminal</span><span class="right">● conectado</span></div><pre id="termBody"></pre><button class="btn ghost sm copy" onclick="copyTerm()">Copiar comandos</button></div>
+<div class="chips"><span class="chip">Opus 5.6 <b>●</b></span><span class="chip">Sonnet 5.5 <b>●</b></span><span class="chip">Fable 5.2 <b>●</b></span><span class="chip">Pix <b>●</b></span><span class="chip">Sem validade <b>●</b></span></div>
+</div></div>
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div></div>
+
+<section id="como"><div class="wrap"><h2 style="text-align:center">Comece em três passos</h2><p class="lead">Sem mensalidade e sem burocracia. Pague quando precisar de mais saldo.</p>
+<div class="g3"><div class="card step rv"><b>1</b><h3>Crie sua conta</h3><p>Cadastro com email e senha, em menos de um minuto.</p></div>
+<div class="card step rv"><b>2</b><h3>Pague com Pix</h3><p>Escolha o pacote, pague e o saldo é liberado automaticamente.</p></div>
+<div class="card step rv"><b>3</b><h3>Receba sua chave</h3><p>Cole no Claude Code ou em qualquer app compatível com a API da Anthropic.</p></div></div></div></section>
+
+<section id="apps"><div class="wrap"><div class="apps">
+<div>
+<h2>A mesma conta nos <em class="grad">seus apps</em>.</h2>
+<p class="sub2">Sua conta já vem com chave de API no formato da Anthropic e no da OpenAI. Use no Claude Code, no Cursor, no Cline, no n8n ou no seu próprio sistema — só trocando a URL base.</p>
+<ul class="checklist">
+<li><span class="ck">✓</span><span>Endpoints <code>/v1/messages</code>, <code>/v1/chat/completions</code> e <code>/v1/responses</code></span></li>
+<li><span class="ck">✓</span><span>Streaming via SSE, visão, prompt caching e chamada de ferramentas (tool use)</span></li>
+<li><span class="ck">✓</span><span>Pacotes de tokens pagos em reais — sem mensalidade e sem cobrança surpresa</span></li>
+<li><span class="ck">✓</span><span>Exemplos prontos em cURL, Python e Node.js na documentação</span></li>
+</ul>
+<div class="cta"><button class="btn lg" onclick="document.getElementById('codeCard').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('codeCard').classList.add('flash');setTimeout(()=>document.getElementById('codeCard').classList.remove('flash'),1400)">Ler a documentação →</button><button class="btn lg ghost" onclick="toast('Demo: aqui você começaria agora')">Começar agora</button></div>
+</div>
+<div>
+<div class="code-card" id="codeCard">
+<div class="code-head"><b></b><b></b><b></b>
+<div class="code-tabs" id="codeTabs"><button data-tab="curl">cURL</button><button data-tab="python">Python</button><button data-tab="node" class="on">Node.js</button></div>
+<div class="code-meta"><span class="ok200">● 200 OK</span><button class="copy-btn" onclick="copyCode()">⧉ Copiar</button></div>
+</div>
+<pre class="code-body" id="codeBody"></pre>
+</div>
+<div class="ep-cards">
+<div class="card ep-card"><div class="lbl">Anthropic</div><code>/v1/messages</code></div>
+<div class="card ep-card"><div class="lbl">OpenAI</div><code>/v1/chat/completions</code></div>
+<div class="card ep-card"><div class="lbl">SSE</div><code>stream: true</code></div>
+</div>
+</div>
+</div></div></section>
+
+<section id="ao-vivo"><div class="wrap"><h2 style="text-align:center">Painel <em class="grad">ao vivo</em>.</h2>
+<p class="lead">Latência real, consumo por modelo e requisições — tudo atualizado em tempo real, sem recarregar a página.</p>
+<div class="dash-grid">
+<div class="card glass rv"><h3>Latência · últimos 60s <i>● LIVE</i></h3>
+<canvas id="spark" width="640" height="150"></canvas>
+<div class="kv"><span>Latência atual</span><b id="latNow">— ms</b></div>
+<div class="kv"><span>Tokens hoje</span><b id="tokToday">0</b></div>
+<div class="kv"><span>Requisições hoje</span><b id="reqToday">0</b></div>
+<div style="margin-top:14px"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--mut)">CAPACIDADE DO GATEWAY</span>
+<div class="meter"><i id="capBar"></i></div>
+<span style="font-family:var(--mono);font-size:12px;color:var(--b2)" id="capTxt">0%</span></div></div>
+<div class="card glass rv"><h3>Feed de requisições <i>● LIVE</i></h3>
+<div class="feed" id="feed"></div>
+<div class="kv" style="margin-top:14px"><span>Chave de API</span><b>sk-gw-••••••••4f2a</b></div>
+<button class="btn" style="width:100%;margin-top:14px" onclick="navigator.clipboard&&navigator.clipboard.writeText('sk-gw-demo-4f2a');this.textContent='✓ Chave copiada!'">⧉ Copiar chave de API</button></div>
+</div></div></section>
+
+<section id="pacotes" style="padding-top:20px"><div class="wrap"><h2 style="text-align:center">Escolha seu pacote</h2><p class="lead">Quanto maior o pacote, menor o preço por milhão de tokens.</p><div class="g3" id="packs"></div></div></section>
+
+<section id="modelos" style="padding-top:20px"><div class="wrap"><h2 style="text-align:center">Quanto cada modelo gasta</h2>
+<p class="lead">Cada token real usado desconta do saldo vezes o multiplicador do modelo. Modelos mais fortes gastam mais. A estimativa abaixo é para 100 milhões de tokens no Claude Code com uso pesado.</p>
+<div class="card tw rv"><table class="models"><thead><tr><th>Modelo</th><th>Gasta</th><th>Duração estimada</th></tr></thead><tbody id="mods"></tbody></table></div></div></section>
+
+<section id="calculadora" style="padding-top:20px"><div class="wrap" style="max-width:860px"><h2 style="text-align:center">Quanto dura um projeto?</h2><p class="lead">Escolha o tipo de trabalho e o modelo. A estimativa usa o multiplicador de cada modelo e uma chamada média de 63.500 tokens.</p>
+<div class="card calc rv"><div><label>Tipo de projeto</label><select id="calcKind"><option value="1">Chat e tarefas rápidas</option><option value="3" selected>Desenvolvimento com Claude Code</option><option value="8">Projeto grande / refatoração pesada</option></select></div>
+<div><label>Modelo</label><select id="calcModel"></select></div>
+<div><label>Pacote</label><select id="calcPack"></select></div>
+<div class="out" id="calcOut"><b>—</b><p class="mut">Selecione as opções para ver a estimativa.</p></div></div></div></section>
+
+<section id="depoimentos" style="padding-top:20px"><div class="wrap"><h2 style="text-align:center">Quem já usa</h2><p class="lead">Troque estes depoimentos pelos reais dos seus primeiros clientes.</p>
+<div class="testi"><div class="card rv"><blockquote>“Uso no Claude Code todos os dias. O saldo aparece no painel e nunca fiquei sem no meio de uma tarefa.”</blockquote><div class="who"><b>Marcos R.</b><span class="mut">Desenvolvedor full-stack</span></div></div>
+<div class="card rv"><blockquote>“Migrei do plano oficial e economizei bastante. A chave funciona igual, sem configuração estranha.”</blockquote><div class="who"><b>Juliana P.</b><span class="mut">Engenheira de software</span></div></div>
+<div class="card rv"><blockquote>“Comprei o pacote de teste, vi o consumo por modelo e depois peguei o maior. Simples e transparente.”</blockquote><div class="who"><b>Rafael T.</b><span class="mut">Freelancer</span></div></div></div></div></section>
+
+<section id="garantia" style="padding-top:20px"><div class="wrap" style="max-width:860px"><div class="card guarantee rv"><span class="ic">🛡️</span><div><h2>Garantia de 7 dias</h2><p class="mut" style="margin-top:8px">Se o serviço não atender, você pede o reembolso em até 7 dias após a compra — sem perguntas, sem letra miúda. O saldo do pacote é retirado da sua conta e o valor volta pelo mesmo Pix.</p></div></div></div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap" style="max-width:760px"><h2 style="text-align:center">Dúvidas frequentes</h2><p class="lead">O que você precisa saber antes de comprar.</p>
+<details><summary>Como os tokens são contados?</summary><p>Somamos os tokens reais de cada chamada (entrada, cache e saída) e multiplicamos pelo multiplicador do modelo usado. Você vê o detalhe de cada chamada no painel.</p></details>
+<details><summary>O que acontece quando o saldo acaba?</summary><p>As chamadas passam a ser recusadas até você comprar um novo pacote. Seu histórico continua no painel e a mesma chave volta a funcionar após a recarga.</p></details>
+<details><summary>Posso escolher o modelo?</summary><p>Sim. Você escolhe o modelo em cada chamada, e o modelo que respondeu vem no cabeçalho <code>x-model-used</code>. Nunca trocamos o modelo por baixo dos panos.</p></details>
+<details><summary>Como funciona o pagamento?</summary><p>Pix. Assim que o pagamento é confirmado, o saldo é liberado na sua conta. Se algo não for liberado, fale com o suporte informando o número do pedido.</p></details>
+<details><summary>Perdi minha chave. E agora?</summary><p>No painel você gera uma nova chave. A antiga deixa de funcionar e o saldo é mantido.</p></details>
+<details><summary>Posso ter mais de uma chave?</summary><p>Sim. Crie chaves nomeadas no painel (ex.: “projeto X”, “trabalho”) e defina limites individuais para cada uma. Compras creditam a chave mais recente.</p></details>
+<details><summary>Os tokens vencem?</summary><p>Pacotes sem validade não vencem. Alguns pacotes têm validade em dias, indicada na descrição — nesse caso, o saldo expira e a chave para de responder.</p></details>
+<details><summary>Funciona em outras ferramentas além do Claude Code?</summary><p>Sim: qualquer app que fale a API da Anthropic (Claude Desktop, SDKs, scripts) funciona apontando <code>ANTHROPIC_BASE_URL</code> para o nosso endereço e usando a sua chave.</p></details>
+<details><summary>Vocês emitem nota fiscal?</summary><p>Sim, sob demanda. Peça pelo contato do site informando o número do pedido e seus dados.</p></details>
+<details><summary>Como sei se o serviço está no ar?</summary><p>A página <a href="#ao-vivo">/status</a> mostra uptime e latência das últimas 24 horas e 7 dias, sem precisar perguntar no suporte.</p></details></div></section>
+
+<footer><div class="wrap"><span>© Haxcode · Demo completa</span><span><a href="#ao-vivo" style="margin-right:14px">Status</a><a href="#faq" style="margin-right:14px">Dúvidas</a><span>Suporte: contato@haxcode.com.br</span></span></div></footer>
+
+<div class="toast" id="toast"></div><div class="cur" id="cur"></div><div class="cur-ring" id="curRing"></div><div class="grain"></div>
+<script>
+const $=id=>document.getElementById(id);
+const f=n=>Math.round(n).toLocaleString('pt-BR');
+const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const tk=n=>n>=1e9?(n/1e9).toLocaleString('pt-BR',{maximumFractionDigits:2})+' bilhão':(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' milhões';
+const CALL=63500;
+const dur=(bal,mult)=>{const calls=bal/(CALL*mult),lo=calls/300,hi=calls/150;const t=h=>h>=1?h.toFixed(1).replace('.0','')+' h':Math.max(1,Math.round(h*60))+' min';return t(lo)+' a '+t(hi)};
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>t.style.display='none',3200)}
+/* reveal on scroll */
+const _io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');_io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>_io.observe(el));
+/* custom cursor */
+if(matchMedia('(pointer:fine)').matches){const c=$('cur'),r=$('curRing');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px'});(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)})();document.querySelectorAll('a,button,.card,select,input').forEach(el=>{el.addEventListener('mouseenter',()=>r.classList.add('big'));el.addEventListener('mouseleave',()=>r.classList.remove('big'))});}
+/* scroll suave Lenis */
+if(window.Lenis){const lenis=new Lenis({duration:1.1,smoothWheel:true});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
+/* terminal digitando */
+const _tk=document.createElement('span');_tk.className='cursor';_tk.textContent='▌';
+function typeTerm(){
+  const el=$('termBody');if(!el)return;el.innerHTML='';
+  const lines=[['# 1. aponte o Claude Code para o seu saldo','c'],['export ANTHROPIC_BASE_URL=https://api.haxcode.com.br','p'],['export ANTHROPIC_API_KEY=sk-gw-••••••••','p'],['# 2. use normalmente','c'],['$ claude --model opus',''],['✓ conectado · saldo: 100.000.000 tokens','g']];
+  let li=0,ci=0,cur=null;
+  const tick=()=>{
+    if(li>=lines.length){el.appendChild(_tk);return}
+    const [txt,cls]=lines[li];
+    if(ci===0){cur=document.createElement('span');cur.className=cls;el.appendChild(cur);el.appendChild(document.createTextNode('\n'))}
+    cur.textContent=txt.slice(0,++ci);
+    if(ci>=txt.length){li++;ci=0;setTimeout(tick,260)}else setTimeout(tick,18+Math.random()*22);
+  };tick();
+}
+function copyTerm(){navigator.clipboard.writeText('export ANTHROPIC_BASE_URL=https://api.haxcode.com.br\nexport ANTHROPIC_API_KEY=sk-gw-••••••••');toast('Comandos copiados')}
+typeTerm();
+/* exemplos de código: abas cURL / Python / Node.js */
+const NL=String.fromCharCode(10),BS=String.fromCharCode(92);
+const ORIGIN='https://api.haxcode.com.br';
+const CODE_SAMPLES={
+node:{
+ plain:['import Anthropic from "@anthropic-ai/sdk";','','const client = new Anthropic({',' baseURL: "'+ORIGIN+'",',' apiKey: process.env.ANTHROPIC_API_KEY,','});','','const msg = await client.messages.create({',' model: "claude-sonnet-5-5",',' max_tokens: 1024,',' messages: [{ role: "user", content: "Olá!" }],','});','console.log(msg.content[0]);'].join(NL),
+ html:['<span class="tk">import</span> Anthropic <span class="tk">from</span> <span class="st">"@anthropic-ai/sdk"</span>;','','<span class="tk">const</span> client = <span class="tk">new</span> <span class="fn">Anthropic</span>({',' baseURL: <span class="st">"'+ORIGIN+'"</span>,',' apiKey: process.env.ANTHROPIC_API_KEY,','});','','<span class="tk">const</span> msg = <span class="tk">await</span> client.messages.<span class="fn">create</span>({',' model: <span class="st">"claude-sonnet-5-5"</span>,',' max_tokens: <span class="nm">1024</span>,',' messages: [{ role: <span class="st">"user"</span>, content: <span class="st">"Olá!"</span> }],','});','console.<span class="fn">log</span>(msg.content[<span class="nm">0</span>]);'].join(NL)
+},
+python:{
+ plain:['from anthropic import Anthropic','import os','','client = Anthropic(',' base_url="'+ORIGIN+'",',' api_key=os.environ["ANTHROPIC_API_KEY"],',')','','msg = client.messages.create(',' model="claude-sonnet-5-5",',' max_tokens=1024,',' messages=[{"role": "user", "content": "Olá!"}],',')','print(msg.content[0])'].join(NL),
+ html:['<span class="tk">from</span> anthropic <span class="tk">import</span> Anthropic','<span class="tk">import</span> os','','client = <span class="fn">Anthropic</span>(',' base_url=<span class="st">"'+ORIGIN+'"</span>,',' api_key=os.environ[<span class="st">"ANTHROPIC_API_KEY"</span>],',')','','msg = client.messages.<span class="fn">create</span>(',' model=<span class="st">"claude-sonnet-5-5"</span>,',' max_tokens=<span class="nm">1024</span>,',' messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"Olá!"</span>}],',')','<span class="fn">print</span>(msg.content[<span class="nm">0</span>])'].join(NL)
+},
+curl:{
+ plain:['curl '+ORIGIN+'/v1/messages '+BS,' -H "x-api-key: $ANTHROPIC_API_KEY" '+BS,' -H "anthropic-version: 2023-06-01" '+BS,' -H "content-type: application/json" '+BS,' -d \'{"model": "claude-sonnet-5-5", "max_tokens": 1024, "messages": [{"role": "user", "content": "Olá!"}]}\''].join(NL),
+ html:['<span class="fn">curl</span> '+ORIGIN+'/v1/messages '+BS,' -H <span class="st">"x-api-key: $ANTHROPIC_API_KEY"</span> '+BS,' -H <span class="st">"anthropic-version: 2023-06-01"</span> '+BS,' -H <span class="st">"content-type: application/json"</span> '+BS,' -d <span class="st">\'{"model": "claude-sonnet-5-5", "max_tokens": 1024, "messages": [{"role": "user", "content": "Olá!"}]}\'</span>'].join(NL)
+}
+};
+let codeTab='node';
+function setCodeTab(t){codeTab=t;document.querySelectorAll('#codeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$('codeBody').innerHTML=CODE_SAMPLES[t].html}
+function copyCode(){navigator.clipboard.writeText(CODE_SAMPLES[codeTab].plain);toast('Exemplo copiado')}
+document.querySelectorAll('#codeTabs button').forEach(b=>b.onclick=()=>setCodeTab(b.dataset.tab));
+setCodeTab('node');
+/* ticker */
+(function(){const items=['OPUS 5.6 <b>●</b>','SONNET 5.5 <b>●</b>','FABLE 5.2 <b>●</b>','PIX <b>●</b>','LIBERAÇÃO AUTOMÁTICA <b>●</b>','PAINEL EM TEMPO REAL <b>●</b>','SEM MENSALIDADE <b>●</b>','SALDO SEM VALIDADE <b>●</b>'];const half=items.join(' &nbsp;·&nbsp; ')+' &nbsp;·&nbsp; ';$('ticker').innerHTML=half+half})();
+/* tilt 3D nos cards */
+function bindTilt(el){el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-6px)'});el.addEventListener('mouseleave',()=>el.style.transform='')}
+/* painel ao vivo: gráfico de latência, feed e contadores */
+(function(){
+  const cv=$('spark');if(!cv)return;const cx=cv.getContext('2d');
+  let data=Array.from({length:48},()=>170+Math.random()*40);
+  function drawSpark(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    const grad=cx.createLinearGradient(0,0,0,cv.height);grad.addColorStop(0,'rgba(255,90,31,.35)');grad.addColorStop(1,'rgba(255,90,31,0)');
+    cx.beginPath();data.forEach((v,i)=>{const x=i/(data.length-1)*cv.width,y=cv.height-((v-120)/120)*cv.height;i?cx.lineTo(x,y):cx.moveTo(x,y)});
+    cx.strokeStyle='#FF5A1F';cx.lineWidth=2;cx.stroke();
+    cx.lineTo(cv.width,cv.height);cx.lineTo(0,cv.height);cx.closePath();cx.fillStyle=grad;cx.fill();
+    $('latNow').textContent=Math.round(data[data.length-1])+' ms';
+  }
+  setInterval(()=>{data.push(165+Math.random()*45);data.shift();drawSpark()},1200);drawSpark();
+  const feed=$('feed'),models=['opus-5.6','sonnet-5.5','fable-5.2'];
+  function pushFeed(){
+    const d=document.createElement('div');
+    d.innerHTML='<span class="dim">'+new Date().toLocaleTimeString('pt-BR')+'</span> POST /v1/messages · <b>'+models[Math.floor(Math.random()*3)]+'</b> · <span class="ok">'+(150+Math.floor(Math.random()*60))+'ms</span> · '+(800+Math.floor(Math.random()*1800))+' tokens';
+    feed.prepend(d);while(feed.children.length>6)feed.lastChild.remove();
+  }
+  pushFeed();setInterval(pushFeed,2600);
+  let tok=0,req=0;setInterval(()=>{tok+=Math.floor(Math.random()*900+200);req+=Math.floor(Math.random()*3+1);
+    $('tokToday').textContent=tok.toLocaleString('pt-BR');
+    $('reqToday').textContent=req.toLocaleString('pt-BR')},900);
+  setTimeout(()=>{$('capBar').style.width='72%';$('capTxt').textContent='72% · saudável'},600);
+})();
+/* dados estáticos da demo */
+const PACKS=[
+ {id:1,name:'Pack de teste',tokens:25e6,price_cents:999,once:true,featured:false},
+ {id:2,name:'Pack 100M',tokens:100e6,price_cents:15000,once:false,featured:false},
+ {id:3,name:'Pack 500M',tokens:500e6,price_cents:65000,once:false,featured:true},
+ {id:4,name:'Pack 1B',tokens:1e9,price_cents:120000,once:false,featured:false}
+];
+const MODELS=[
+ {id:'claude-opus-5-6',label:'Opus 5.6',mult:2},
+ {id:'claude-sonnet-5-5',label:'Sonnet 5.5',mult:1},
+ {id:'claude-fable-5.2',label:'Fable 5.2',mult:4}
+];
+const perM=x=>x.price_cents/(x.tokens/1e6);
+const reg=PACKS.filter(x=>!x.once);
+const best=reg.reduce((a,x)=>perM(x)<perM(a)?x:a,reg[0]);
+const ref=reg.slice().sort((a,b)=>a.tokens-b.tokens)[0];
+$('packs').innerHTML=PACKS.map(x=>{
+  const hot=!!x.featured,save=ref&&x.id!==ref.id?Math.round(100*(1-perM(x)/perM(ref))):0;
+  return '<div class="card pk'+(hot?' hot':'')+' rv in">'+(hot?'<span class="badge tag">★ Mais vendido</span>':'')+(best&&x.id===best.id&&!hot?'<span class="badge tag">Melhor custo por milhão</span>':'')+'<div class="t">'+x.name+'</div><div class="big">'+brl(x.price_cents)+'</div><div class="mut">'+tk(x.tokens)+' de tokens</div>'+(save>0?'<span class="save">Economize '+save+'% por milhão vs. o menor pacote</span>':'')+'<ul><li>'+brl(perM(x))+' por milhão</li><li>'+(x.days?'Validade de '+x.days+' dias':'Saldo sem validade')+'</li><li>Todos os modelos</li><li>Painel de consumo</li></ul><button class="btn'+(hot?' lg':' ghost')+'" onclick="toast(\'Demo: aqui você compraria com Pix\')">Comprar</button></div>'
+}).join('');
+document.querySelectorAll('.pk').forEach(bindTilt);
+$('mods').innerHTML=MODELS.map(x=>'<tr><td>'+x.label+'</td><td><span class="mx">'+x.mult+'x</span></td><td class="mut">'+dur(1e8,x.mult)+'</td></tr>').join('');
+$('calcModel').innerHTML=MODELS.map(x=>'<option value="'+x.id+'" data-mult="'+x.mult+'">'+x.label+' ('+x.mult+'x)</option>').join('');
+$('calcPack').innerHTML=PACKS.map(x=>'<option value="'+x.id+'" data-tokens="'+x.tokens+'" data-price="'+x.price_cents+'">'+x.name+' · '+tk(x.tokens)+' · '+brl(x.price_cents)+'</option>').join('');
+function calc(){const mo=$('calcModel').selectedOptions[0],pk=$('calcPack').selectedOptions[0];if(!mo||!pk)return;const mult=+mo.dataset.mult,tokens=+pk.dataset.tokens,price=+pk.dataset.price,kind=+($('calcKind').value||3);
+  const calls=Math.floor(tokens/(CALL*mult)),hours=calls/(kind*60);
+  const t=h=>h>=1?h.toFixed(1).replace('.0','')+' h':Math.max(1,Math.round(h*60))+' min';
+  $('calcOut').innerHTML='<b>≈ '+f(calls)+' chamadas · '+t(hours)+'</b><p class="mut">Com '+mo.textContent+' ('+mult+'x) e '+tk(tokens)+' de tokens, a um ritmo de '+kind+' chamadas por hora. Estimativa com chamada média de 63.500 tokens reais. Custo: '+brl(price)+' ('+brl(price/(tokens/1e6))+' por milhão).</p>'}
+['calcKind','calcModel','calcPack'].forEach(id=>document.getElementById(id).addEventListener('change',calc));
+calc();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+const cv = document.getElementById("gl");
+try { init(); } catch (err) { console.error(err); }
+function init() {
+  const mobile = innerWidth < 760;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TAU = Math.PI * 2;
+  const cl = x => Math.min(1, Math.max(0, x));
+  const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const noise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const fbm = (x, y) => { let s = 0, a = .5, f = 1; for (let i = 0; i < 5; i++) { s += a * noise(x * f, y * f); f *= 2; a *= .5; } return s; };
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+  const sizeWin = () => { renderer.setSize(innerWidth, innerHeight, false); return { width: innerWidth, height: innerHeight }; };
+  let hr = sizeWin();
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  const HAZE = new THREE.Color("#14181D");
+  scene.fog = new THREE.FogExp2(HAZE, mobile ? .034 : .043);
+  const camera = new THREE.PerspectiveCamera(mobile ? 52 : 38, hr.width / hr.height, .1, 400);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color("#050607") }, mid: { value: HAZE }, glow: { value: new THREE.Color("#FF5A1F") } },
+    vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform vec3 top; uniform vec3 mid; uniform vec3 glow; varying vec3 vP; void main(){ float h = vP.y; vec3 c = mix(mid, top, smoothstep(-0.02, 0.5, h)); float g = pow(max(0.0, 1.0 - abs(h - 0.03) * 5.0), 3.0) * smoothstep(-0.3, 0.8, -vP.z) * 0.2; gl_FragColor = vec4(c + glow * g, 1.0); }"
+  })));
+  scene.add(new THREE.HemisphereLight("#F4F1EA", "#0A0C0E", .9));
+  const key = new THREE.DirectionalLight("#F4F1EA", 2.2); key.position.set(-5, 9, 8); scene.add(key);
+  const rim = new THREE.DirectionalLight("#FF7A3D", 3.8); rim.position.set(7, 4, -9); scene.add(rim);
+  const C = V(0, 3, 0);
+  const under = new THREE.PointLight("#FF5A1F", 10, 0, 2); under.position.set(0, .9, .9); scene.add(under);
+  const seg = mobile ? 110 : 170;
+  const gGeo = new THREE.PlaneGeometry(140, 140, seg, seg); gGeo.rotateX(-Math.PI / 2);
+  const gp = gGeo.attributes.position;
+  for (let i = 0; i < gp.count; i++) {
+    const x = gp.getX(i), z = gp.getZ(i), d = Math.hypot(x, z);
+    let h = (fbm(x * .08 + 7, z * .08) - .45) * 5.5 * ss(4.5, 16, d);
+    h += fbm(x * .55, z * .55) * .3 - .18;
+    h += ss(22, 55, d) * fbm(x * .03 + 3, z * .03 + 9) * 18;
+    gp.setY(i, h);
+  }
+  gGeo.computeVertexNormals();
+  scene.add(new THREE.Mesh(gGeo, new THREE.MeshStandardMaterial({ color: "#1A1E24", roughness: .93, metalness: 0, flatShading: true, envMapIntensity: .12 })));
+  const sc = document.createElement("canvas"); sc.width = sc.height = 128;
+  const sx = sc.getContext("2d"); const sg = sx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  sg.addColorStop(0, "rgba(0,0,0,.85)"); sg.addColorStop(1, "rgba(0,0,0,0)"); sx.fillStyle = sg; sx.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .16; scene.add(shadow);
+  const base = new THREE.Group();
+  base.position.y = .12; scene.add(base);
+  for (const [radius, width, opacity] of [[2.55, .025, .58], [2.8, .011, .35], [3.12, .014, .22]]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, width, 8, 100), new THREE.MeshBasicMaterial({ color: "#FF7A3D", opacity, transparent: true, depthWrite: false }));
+    ring.rotation.x = -Math.PI / 2; base.add(ring);
+  }
+  const G = mobile ? .14 : .115, SC = 1.2;
+  const slab = (x, y, z, cx, cy, cz, hx, hy, hz) => Math.max(Math.max(Math.abs(x - cx) - hx, Math.abs(z - cz) - hz), Math.max(-(y - cy) - hy, (y - cy) - hy));
+  const sdf = (x, y, z) => {
+    let d = slab(x, y, z, 0, .25, 0, 1.0, .8, .55);
+    for (const lx of [-.65, .65]) for (const lz of [-.28, .28]) d = Math.min(d, slab(x, y, z, lx, -.95, lz, .13, .4, .13));
+    for (const ax of [-1.15, 1.15]) d = Math.min(d, slab(x, y, z, ax, .6, 0, .18, .25, .18));
+    return d;
+  };
+  const segDist = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy; const t = l2 ? cl(((px - ax) * dx + (py - ay) * dy) / l2, 0, 1) : 0; return Math.hypot(px - (ax + t * dx), py - (ay + t * dy)); };
+  const isEye = (x, y, z) => {
+    if (z <= .4) return false;
+    const ey = .45;
+    for (const [ex, s] of [[-.38, -1], [.38, 1]]) {
+      const u = x - ex, v = y - ey;
+      if (segDist(u, v, s * .22, .18, 0, 0) < .11 || segDist(u, v, 0, 0, s * .22, -.18) < .11) return true;
+    }
+    return false;
+  };
+  const cTop = new THREE.Color("#F4C9A8"), cLow = new THREE.Color("#C93A0E"), cEye = new THREE.Color("#1a0f0a"), cOr = new THREE.Color("#FF5A1F"), tmpC = new THREE.Color();
+  const vox = [];
+  for (let x = -1.4; x <= 1.4; x += G) for (let y = -1.45; y <= 1.15; y += G) for (let z = -0.7; z <= 0.7; z += G) {
+    const d = sdf(x, y, z);
+    if (d > 0 || d < -G * 1.05) continue;
+    const eye = isEye(x, y, z);
+    const dir = V(x + (Math.random() - .5) * .6, (y - .1) * .8 + (Math.random() - .3) * .6, z + (Math.random() - .5) * .6).normalize();
+    let col;
+    if (eye) col = cEye;
+    else if (Math.random() < .025) col = cOr;
+    else col = tmpC.copy(cTop).lerp(cLow, ss(.3, -1.7, y) * .85 + Math.random() * .08).clone();
+    vox.push({ x: x * SC, y: y * SC, z: z * SC, ly: y, th: Math.atan2(z, x), eye, dir, col, axis: V(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize(), k: .6 + Math.random() * 1.8, ph: Math.random() * TAU, cur: V(0, 0, 0) });
+  }
+  const mascot = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, .14), new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: .42, metalness: 0, clearcoat: .5, clearcoatRoughness: .3, iridescence: .25, iridescenceIOR: 1.3, emissive: "#FF5A1F", emissiveIntensity: .04, envMapIntensity: .22 }), vox.length);
+  vox.forEach((v, i) => mascot.setColorAt(i, v.col));
+  scene.add(mascot);
+  const dummy = new THREE.Object3D(), tq = new THREE.Quaternion(), rq = new THREE.Quaternion(), vs = G * SC * 1.02;
+  const rig = new THREE.Group(); scene.add(rig);
+  const lp = V(0, 0, 0);
+  const eyeIdx = [];
+  vox.forEach((v, i) => { if (v.eye) eyeIdx.push(i); });
+  const cGlow = new THREE.Color("#FF5A1F").multiplyScalar(4), wc = new THREE.Color();
+  const look = new THREE.Vector2();
+  let glow = 0;
+  function updateMascot(ex, time) {
+    const bob = Math.sin(time * 1.1) * .16;
+    rig.position.set(0, C.y + bob, 0);
+    rig.rotation.set(-look.y * .12, Math.sin(time * .4) * .12 + look.x * .22, Math.sin(time * .7) * .04);
+    rig.updateMatrixWorld();
+    rq.copy(rig.quaternion);
+    vox.forEach((v, i) => {
+      lp.set(v.x, v.y, v.z);
+      if (v.ly < -.5) { const w = (-.5 - v.ly) * .1 * SC; lp.x += Math.sin(time * 2.2 + v.th * 3 + v.ly * 3) * w; lp.z += Math.cos(time * 2 + v.th * 3 + v.ly * 3) * w; }
+      const e = ex * v.k;
+      v.cur.copy(lp).applyMatrix4(rig.matrixWorld).addScaledVector(v.dir, e * 1.9);
+      v.cur.y += Math.sin(time * .9 + v.ph) * .08 * ex;
+      tq.setFromAxisAngle(v.axis, e * 1.1 + Math.sin(time * .6 + v.ph) * .05 * ex);
+      dummy.position.copy(v.cur); dummy.quaternion.copy(rq).premultiply(tq); dummy.scale.setScalar(vs);
+      dummy.updateMatrix(); mascot.setMatrixAt(i, dummy.matrix);
+    });
+    mascot.instanceMatrix.needsUpdate = true;
+    wc.copy(cEye).lerp(cGlow, glow);
+    eyeIdx.forEach(i => mascot.setColorAt(i, wc));
+    mascot.instanceColor.needsUpdate = true;
+    shadow.scale.setScalar(Math.max(.4, 1 - bob * .8 - ex * .4)); shadow.material.opacity = cl(.9 - ex * .6);
+  }
+  const scr = document.createElement("canvas"); scr.width = 256; scr.height = 160;
+  const scx = scr.getContext("2d"), scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace;
+  function drawScreen(blink) {
+    scx.fillStyle = "#0A0C0E"; scx.fillRect(0, 0, 256, 160);
+    scx.strokeStyle = "#FF5A1F"; scx.lineWidth = 6; scx.strokeRect(3, 3, 250, 154);
+    scx.font = "800 44px 'Archivo', sans-serif"; scx.fillStyle = "#FF7A3D"; scx.fillText("haxcode", 22, 78);
+    if (blink) scx.fillRect(22, 88, 17, 30);
+    scrTex.needsUpdate = true;
+  }
+  drawScreen(true);
+  if (document.fonts) document.fonts.ready.then(() => drawScreen(true));
+  const held = new THREE.Group(); rig.add(held);
+  const box = new THREE.Mesh(new RoundedBoxGeometry(1.35, .89, .14, 2, .05), new THREE.MeshStandardMaterial({ color: "#11151A", roughness: .45, envMapIntensity: .6 }));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.25, .78), new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false }));
+  box.position.z = -.08; held.add(box, screen);
+  held.position.set(0, .05, 1.35); held.rotation.x = -.12;
+  const handMat = new THREE.MeshPhysicalMaterial({ color: "#FF7A3D", roughness: .42, clearcoat: .5, envMapIntensity: .22 });
+  const hands = [-1, 1].map(sd => { const h = new THREE.Mesh(new RoundedBoxGeometry(.42, .42, .42, 2, .12), handMat); rig.add(h); h.userData.sd = sd; return h; });
+  const NP = mobile ? 10 : 18, SEG = 100, tgt = V(0, 3.0, 1.5);
+  const lpPos = [], lpU = [], lpS = [];
+  for (let k = 0; k < NP; k++) {
+    const a = k / NP * TAU + Math.random() * .3, R = 15 + Math.random() * 10;
+    const st = V(Math.cos(a) * R, .4 + Math.random() * 7, Math.sin(a) * R);
+    const m1 = st.clone().multiplyScalar(.55); m1.y = 1 + Math.random() * 6;
+    const m2 = tgt.clone().add(V((Math.random() - .5) * 5, (Math.random() - .3) * 2.5, 2.6 + Math.random() * 2.4));
+    const pts = new THREE.CatmullRomCurve3([st, m1, m2, tgt]).getPoints(SEG), s = Math.random();
+    for (let i = 0; i < SEG; i++) { lpPos.push(...pts[i].toArray(), ...pts[i + 1].toArray()); lpU.push(i / SEG, (i + 1) / SEG); lpS.push(s, s); }
+  }
+  const lGeo = new THREE.BufferGeometry();
+  lGeo.setAttribute("position", new THREE.Float32BufferAttribute(lpPos, 3));
+  lGeo.setAttribute("u", new THREE.Float32BufferAttribute(lpU, 1));
+  lGeo.setAttribute("s", new THREE.Float32BufferAttribute(lpS, 1));
+  const lMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uT: { value: 0 }, uF: { value: 1 }, cA: { value: new THREE.Color("#FF5A1F") }, cB: { value: new THREE.Color("#FF7A3D") } },
+    vertexShader: "attribute float u; attribute float s; varying float vU; varying float vS; void main(){ vU = u; vS = s; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform float uT; uniform float uF; uniform vec3 cA; uniform vec3 cB; varying float vU; varying float vS; void main(){ float h = fract(uT * (0.13 + vS * 0.12) + vS * 7.0); float d = h - vU; float tail = d >= 0.0 ? exp(-d * 16.0) : 0.0; float base = 0.06 * smoothstep(0.0, 0.3, vU); gl_FragColor = vec4((cB * base + cA * 2.4 * tail) * uF, 1.0); }"
+  });
+  scene.add(new THREE.LineSegments(lGeo, lMat));
+  const dc = document.createElement("canvas"); dc.width = dc.height = 64;
+  const dx = dc.getContext("2d"); const dg = dx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  dg.addColorStop(0, "rgba(255,255,255,1)"); dg.addColorStop(.35, "rgba(255,255,255,.55)"); dg.addColorStop(1, "rgba(255,255,255,0)");
+  dx.fillStyle = dg; dx.fillRect(0, 0, 64, 64);
+  const DN = mobile ? 900 : 1600, dp = new Float32Array(DN * 3);
+  for (let i = 0; i < DN; i++) { dp[i * 3] = (Math.random() - .5) * 50; dp[i * 3 + 1] = Math.random() * 11; dp[i * 3 + 2] = (Math.random() - .5) * 50; }
+  const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ size: .05, map: new THREE.CanvasTexture(dc), color: "#F4F1EA", transparent: true, opacity: .5, depthWrite: false }));
+  scene.add(dust);
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(hr.width, hr.height), mobile ? .5 : .55, .45, .9));
+  const fx = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uAmt: { value: .003 }, uG: { value: 0 }, uT: { value: 0 } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform sampler2D tDiffuse; uniform float uAmt; uniform float uG; uniform float uT; varying vec2 vUv; float h(float n){ return fract(sin(n) * 43758.5453); } void main(){ vec2 uv = vUv; float row = floor(uv.y * 46.0); float on = step(0.9, h(row + floor(uT * 26.0))) * uG; uv.x += on * (h(row * 3.1 + floor(uT * 26.0)) - 0.5) * 0.09; vec2 d = uv - 0.5; vec2 o = d * (uAmt + uG * 0.025) * (1.0 + dot(d, d) * 4.0); vec3 c = vec3(texture2D(tDiffuse, uv + o).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - o).b); c *= mix(0.62, 1.0, smoothstep(0.95, 0.3, length(d * vec2(1.1, 1.0)))); gl_FragColor = vec4(c, 1.0); }"
+  });
+  composer.addPass(fx);
+  composer.addPass(new OutputPass());
+  const mouse = new THREE.Vector2(), mT = new THREE.Vector2();
+  addEventListener("pointermove", e => { mT.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); }, { passive: true });
+  addEventListener("resize", () => {
+    hr = sizeWin(); camera.aspect = hr.width / hr.height; camera.updateProjectionMatrix(); composer.setSize(hr.width, hr.height);
+  });
+  const clock = new THREE.Clock();
+  let time = 0;
+  function frame() {
+    requestAnimationFrame(frame);
+    const dt = Math.min(clock.getDelta(), .05), mv = calm ? 0 : 1;
+    time += dt * mv;
+    mouse.lerp(mT, Math.min(1, dt * 3));
+    look.lerp(mT, Math.min(1, dt * 4));
+    camera.position.set(mouse.x * .32 * mv, 4.2 + mouse.y * .18 * mv, 13.5);
+    camera.lookAt(C);
+    glow += ((.35 + .2 * Math.sin(time * 1.3)) - glow) * Math.min(1, dt * 6);
+    updateMascot(.02 + Math.sin(time * .3) * .008, time);
+    held.scale.setScalar(1); held.position.y = .05 + Math.sin(time * 2) * .05;
+    hands.forEach(h => {
+      const sd = h.userData.sd;
+      h.position.set(sd * .78, .05 + Math.sin(time * 2 + sd) * .05, 1.35);
+      h.rotation.set(-.12, 0, sd * .15);
+    });
+    lMat.uniforms.uT.value = time;
+    dust.rotation.y = time * .005;
+    fx.uniforms.uT.value = time;
+    composer.render();
+  }
+  frame();
+  cv.classList.add("ready");
+}
+</script>
+</body>
+</html>
