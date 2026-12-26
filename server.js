@@ -741,12 +741,11 @@ async function customerApi(req, res, path) {
     return json(res, 200, { ok: true });
   }
   if (path === "/api/c/keys" && req.method === "POST") {
+    if (db.prepare("SELECT 1 FROM keys WHERE customer_id=?").get(c.id)) return apiErr(res, 400, "invalid_request_error", "Você já tem uma chave. Use “Nova chave” para trocar.");
     const d = await jsonBody(req);
-    const name = String(d.name || "").trim().slice(0, 60);
-    if (!name) return apiErr(res, 400, "invalid_request_error", "Dê um nome para a chave (ex.: projeto X, trabalho).");
     const key = newKey();
     const r = db.prepare("INSERT INTO keys(name,last4,customer_id,hash,prefix,balance,expires_at,daily_limit,rpm_limit,win_limit,created_at,mults) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
-      .run(name, key.slice(-4), c.id, sha(key), key.slice(0, 12), 0, null, d.daily_limit ? Math.max(0, Number(d.daily_limit)) : null, d.rpm_limit ? Math.max(0, Math.floor(Number(d.rpm_limit))) : null, d.win_limit ? Math.max(0, Number(d.win_limit)) : null, now(), multsNow());
+      .run("Minha chave", key.slice(-4), c.id, sha(key), key.slice(0, 12), 0, null, d.daily_limit ? Math.max(0, Number(d.daily_limit)) : null, d.rpm_limit ? Math.max(0, Math.floor(Number(d.rpm_limit))) : null, d.win_limit ? Math.max(0, Number(d.win_limit)) : null, now(), multsNow());
     db.prepare("UPDATE customers SET key_once=? WHERE id=?").run(key, c.id);
     return json(res, 200, { ok: true, id: Number(r.lastInsertRowid), key });
   }
@@ -883,11 +882,13 @@ async function admin(req, res, path) {
   if (path === "/admin/api/key" && req.method === "POST") {
     const name = String(data.name || "").trim();
     if (!name) return apiErr(res, 400, "invalid_request_error", "Nome obrigatório.");
-    const c = db.prepare("INSERT INTO customers(name,email,created_at) VALUES(?,?,?)").run(name, data.email || "", now());
+    const existing = data.email ? db.prepare("SELECT * FROM customers WHERE email=?").get(String(data.email).trim().toLowerCase()) : null;
+    if (existing && db.prepare("SELECT 1 FROM keys WHERE customer_id=?").get(existing.id)) return apiErr(res, 400, "invalid_request_error", "Este cliente já tem uma chave. Use + tokens para recarregar.");
+    const c = existing || db.prepare("INSERT INTO customers(name,email,created_at) VALUES(?,?,?)").run(name, data.email || "", now());
     const key = "sk-gw-" + crypto.randomBytes(24).toString("hex");
     const days = Number(data.days) || 0;
     db.prepare("INSERT INTO keys(last4,customer_id,hash,prefix,balance,expires_at,daily_limit,created_at,mults) VALUES(?,?,?,?,?,?,?,?,?)")
-      .run(key.slice(-4), c.lastInsertRowid, sha(key), key.slice(0, 12), Number(data.credits) || 0, days ? now() + days * 864e5 : null, Number(data.daily_limit) || null, now(), multsNow());
+      .run(key.slice(-4), existing ? existing.id : c.lastInsertRowid, sha(key), key.slice(0, 12), Number(data.credits) || 0, days ? now() + days * 864e5 : null, Number(data.daily_limit) || null, now(), multsNow());
     return json(res, 200, { key });
   }
   if (path === "/admin/api/topup" && req.method === "POST") {
