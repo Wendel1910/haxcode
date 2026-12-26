@@ -49,11 +49,14 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;font-weight:800;line-height:1.08}
 h2{font-size:clamp(28px,3.6vw,42px)}
 .lead{color:var(--mut);margin:14px auto 44px;max-width:580px;font-size:16.5px;text-align:center}
-section{padding:84px 0;position:relative;z-index:1}
+.sec-head{display:grid;grid-template-columns:1.05fr .95fr;gap:10px 44px;align-items:end;margin-bottom:42px}
+.sec-head h2{text-align:left}
+.sec-head .lead{margin:0;text-align:left;max-width:520px;font-size:16px}
+section{padding:76px 0;position:relative;z-index:1}
 input,select,textarea{font:inherit;color:var(--txt);background:#11151A;border:1.5px solid var(--line2);border-radius:12px;padding:11px 14px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px #FF5A1F33}
 label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 6px;font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 22px;cursor:pointer;color:#fff;background:var(--a);box-shadow:0 10px 28px -10px #FF5A1F66;transition:transform .15s var(--ease),filter .15s,box-shadow .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 22px;cursor:pointer;color:#160A04;background:var(--a);box-shadow:0 10px 28px -10px #FF5A1F66;transition:transform .15s var(--ease),filter .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 16px 36px -10px #FF5A1F99}
 .btn:active{transform:translateY(0)}
 .btn.lg{padding:15px 30px;font-size:16px}
@@ -65,6 +68,7 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 6px;font-weight
 .card:hover{border-color:var(--line2)}
 .grad{color:var(--txt)}
 em.grad{color:var(--b2)}
+.sec-head h2 em{color:var(--txt);font-style:italic}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:#1C130C;color:var(--sun);border:1px solid #FF5A1F55}
 .badge.ok{background:#0f3a2b;color:var(--ok);border-color:#34d39955}
 .badge.warn{background:#2e2a08;color:var(--warn);border-color:#fbbf2455}
@@ -80,7 +84,7 @@ tr:last-child td{border-bottom:0}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--sun));border-radius:99px;transition:width .6s var(--ease)}
 .toast{position:fixed;bottom:22px;right:22px;background:#11151A;color:#fff;border:1.5px solid var(--a);padding:12px 18px;border-radius:14px;z-index:99;box-shadow:0 14px 40px -10px #000;display:none;font-weight:600;animation:pop .25s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-::selection{background:var(--a);color:#fff}
+::selection{background:var(--a);color:#160A04}
 ::-webkit-scrollbar{height:9px;width:9px}::-webkit-scrollbar-thumb{background:#2E343D;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
 .logo{font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:-.03em;text-transform:uppercase;display:flex;align-items:center;gap:11px}
 .logo i{width:32px;height:32px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='8' y='8' width='496' height='496' rx='112' fill='%2311151A'/%3E%3Crect x='8' y='8' width='496' height='496' rx='112' fill='none' stroke='%2323272E' stroke-width='4'/%3E%3Crect x='112' y='112' width='60' height='288' rx='12' fill='%23F4F1EA'/%3E%3Crect x='340' y='112' width='60' height='288' rx='12' fill='%23F4F1EA'/%3E%3Cpath d='M208 208 L288 256 L208 304' fill='none' stroke='%23FF5A1F' stroke-width='44' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='208' y='368' width='112' height='26' rx='6' fill='%23FF5A1F'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -103,7 +107,9 @@ tr:last-child td{border-bottom:0}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.4s ease}
 #gl.ready{opacity:1}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
-.hud{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--b2);display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.hero .wrap>div:first-child{position:relative;isolation:isolate}
+.hero .wrap>div:first-child:before{content:"";position:absolute;inset:-34px -80px -34px -90px;z-index:-1;pointer-events:none;background:radial-gradient(115% 92% at 32% 50%,rgba(10,12,14,.96) 0%,rgba(10,12,14,.88) 46%,rgba(10,12,14,0) 100%)}
+.hud{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);display:flex;gap:12px;align-items:center;margin-bottom:22px}
 .hud:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 12px var(--b);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
 h1{font-size:clamp(44px,5.6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:900}
@@ -123,18 +129,18 @@ h1 .grad{font-style:normal}
 .term .h b:nth-child(1){background:#ff5f57}.term .h b:nth-child(2){background:#febc2e}.term .h b:nth-child(3){background:#28c840}
 .term .h .right{margin-left:auto;color:var(--ok);font-weight:600}
 .term pre{padding:20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.9;min-height:270px;white-space:pre-wrap;word-break:break-all;color:#C9CDD2}
-.term .c{color:#6B747E}.term .g{color:#7ee0b0}.term .p{color:#F4F1EA}.term .o{color:var(--b2)}
+.term .c{color:#8A939C}.term .g{color:#7ee0b0}.term .p{color:#F4F1EA}.term .o{color:var(--b2)}
 .cursor{display:inline-block;width:8px;height:16px;background:var(--b);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 .term .copy{margin:0 22px 20px;width:calc(100% - 44px)}
 .chips{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.chip{font-family:var(--mono);font-size:11.5px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:#FF5A1F14;color:var(--sun)}
+.chip{font-family:var(--mono);font-size:11.5px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:var(--mut)}
 .chip b{color:var(--ok)}
 .ticker{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2}
 .ticker-track{display:inline-block;animation:marquee 28s linear infinite;font-family:var(--mono);font-size:13px;color:var(--mut)}
-.ticker-track b{color:var(--b2);font-weight:700}
+.ticker-track b{color:var(--ok);font-weight:700}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.step b{display:flex;width:44px;height:44px;border-radius:13px;align-items:center;justify-content:center;background:var(--a);color:#fff;font-family:var(--mono);font-size:17px;margin-bottom:16px;box-shadow:0 8px 22px -8px #FF5A1Faa}
+.step b{display:flex;width:44px;height:44px;border-radius:13px;align-items:center;justify-content:center;background:#FF5A1F1A;border:1px solid #FF5A1F59;color:var(--b2);font-family:var(--mono);font-size:17px;margin-bottom:16px}
 .step h3{font-size:18px;margin-bottom:8px}
 .step p{color:var(--mut);font-size:14.5px}
 .pk{display:flex;flex-direction:column;gap:6px;position:relative;transition:transform .2s var(--ease),border-color .2s;transform-style:preserve-3d;will-change:transform}
@@ -151,10 +157,10 @@ h1 .grad{font-style:normal}
 .pk.hot{transform:scale(1.05);z-index:2;padding:30px 26px;background:linear-gradient(160deg,#1C130C,#11151A 45%,var(--card));border:2px solid var(--b);box-shadow:0 30px 70px -20px #FF5A1F99,0 0 0 6px #FF5A1F22}
 .pk.hot:hover{transform:scale(1.06) translateY(-3px)}
 .pk.hot .big{color:var(--txt)}
-.pk.hot .tag{background:var(--b);color:#fff;border:0}
+.pk.hot .tag{background:var(--b);color:#160A04;border:0}
 .pk.hot:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--a),var(--b));border-radius:20px 20px 0 0}
 .models td:first-child{font-weight:600}
-.mx{display:inline-block;padding:4px 11px;border-radius:8px;background:#FF5A1F22;color:var(--sun);font-weight:700;font-family:var(--mono);font-size:12.5px}
+.mx{display:inline-block;padding:4px 11px;border-radius:8px;background:#ffffff0d;border:1px solid var(--line2);color:var(--txt);font-weight:700;font-family:var(--mono);font-size:12.5px}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:10px;transition:border-color .2s}
 details:hover{border-color:var(--line2)}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -175,7 +181,8 @@ details p{color:var(--mut);margin-top:12px}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:14px;position:relative;z-index:1}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a:hover{color:#fff}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.links{display:none}.hero{padding-top:120px}.stats{gap:24px}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.links{display:none}.hero{padding-top:120px}.stats{gap:24px}.sec-head{grid-template-columns:1fr;align-items:start}.sec-head .lead{max-width:none}.hero .wrap>div:first-child:before{inset:-22px -26px}}
+@media(max-width:700px){.pk.hot{transform:none}.pk.hot:hover{transform:translateY(-4px)}}
 /* apps / compatibilidade */
 .apps{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
 .apps h2{text-align:left;font-size:clamp(36px,4.4vw,56px)}
@@ -198,7 +205,7 @@ footer a:hover{color:#fff}
 .copy-btn{background:transparent;border:1px solid var(--line2);color:var(--txt);font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.15s;white-space:nowrap}
 .copy-btn:hover{border-color:var(--a2);background:#ffffff08}
 .code-body{padding:20px 22px;font-family:var(--mono);font-size:13px;line-height:1.85;overflow-x:auto;white-space:pre;color:#C9CDD2;min-height:280px}
-.code-body .tk{color:#FF7A3D}.code-body .st{color:#7ee0b0}.code-body .nm{color:var(--b2)}.code-body .fn{color:var(--txt)}.code-body .cm{color:#6B747E}
+.code-body .tk{color:#FF7A3D}.code-body .st{color:#7ee0b0}.code-body .nm{color:var(--b2)}.code-body .fn{color:var(--txt)}.code-body .cm{color:#8A939C}
 .ep-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .ep-card{padding:16px 18px}
 .ep-card .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono);margin-bottom:8px}
@@ -210,7 +217,7 @@ footer a:hover{color:#fff}
 .glass h3 i{font-style:normal;color:var(--ok);animation:blink 1.6s infinite}
 #spark{width:100%;height:150px;display:block}
 .feed{font-family:var(--mono);font-size:12.5px;line-height:2;color:#C9CDD2;min-height:150px;overflow:hidden}
-.feed b{color:var(--b2)}.feed .ok{color:var(--ok)}.feed .dim{color:#6B747E}
+.feed b{color:var(--b2)}.feed .ok{color:var(--ok)}.feed .dim{color:#8A939C}
 .meter{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:10px 0 18px}
 .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b));width:0;transition:width 1.2s var(--ease)}
 .kv{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--line)}
@@ -218,7 +225,7 @@ footer a:hover{color:#fff}
 @media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
 /* acessibilidade, menu mobile e checkout */
 :focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:6px}
-.skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--a);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;transition:top .2s}
+.skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--a);color:#160A04;padding:10px 16px;border-radius:10px;font-weight:700;transition:top .2s}
 .skip:focus{top:12px}
 .nav-actions{display:flex;align-items:center;gap:8px}
 .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 10px;border:1.5px solid var(--line2);border-radius:12px;background:transparent;cursor:pointer}
@@ -319,26 +326,26 @@ footer a:hover{color:#fff}
 <button class="btn" style="width:100%;margin-top:14px" onclick="navigator.clipboard&&navigator.clipboard.writeText('sk-gw-demo-4f2a');this.textContent='✓ Chave copiada!'">⧉ Copiar chave de API</button></div>
 </div></div></section>
 
-<section id="pacotes" style="padding-top:20px"><div class="wrap"><h2 style="text-align:center">Escolha seu pacote</h2><p class="lead">Quanto maior o pacote, menor o preço por milhão de tokens.</p><div class="g3" id="packs"></div></div></section>
+<section id="pacotes"><div class="wrap"><div class="sec-head"><h2>Escolha <em>seu pacote</em></h2><p class="lead">Quanto maior o pacote, menor o preço por milhão de tokens.</p></div><div class="g3" id="packs"></div></div></section>
 
-<section id="modelos" style="padding-top:20px"><div class="wrap"><h2 style="text-align:center">Quanto cada modelo gasta</h2>
-<p class="lead">Cada token real usado desconta do saldo vezes o multiplicador do modelo. Modelos mais fortes gastam mais. A estimativa abaixo é para 100 milhões de tokens no Claude Code com uso pesado.</p>
+<section id="modelos"><div class="wrap"><div class="sec-head"><h2>Quanto <em>cada modelo</em> gasta</h2>
+<p class="lead">Cada token real usado desconta do saldo vezes o multiplicador do modelo. Modelos mais fortes gastam mais. A estimativa abaixo é para 100 milhões de tokens no Claude Code com uso pesado.</p></div>
 <div class="card tw rv"><table class="models"><thead><tr><th>Modelo</th><th>Gasta</th><th>Duração estimada</th></tr></thead><tbody id="mods"></tbody></table></div></div></section>
 
-<section id="calculadora" style="padding-top:20px"><div class="wrap" style="max-width:860px"><h2 style="text-align:center">Quanto dura um projeto?</h2><p class="lead">Escolha o tipo de trabalho e o modelo. A estimativa usa o multiplicador de cada modelo e uma chamada média de 63.500 tokens.</p>
+<section id="calculadora"><div class="wrap" style="max-width:860px"><div class="sec-head"><h2>Quanto dura <em>um projeto?</em></h2><p class="lead">Escolha o tipo de trabalho e o modelo. A estimativa usa o multiplicador de cada modelo e uma chamada média de 63.500 tokens.</p></div>
 <div class="card calc rv"><div><label>Tipo de projeto</label><select id="calcKind"><option value="1">Chat e tarefas rápidas</option><option value="3" selected>Desenvolvimento com Claude Code</option><option value="8">Projeto grande / refatoração pesada</option></select></div>
 <div><label>Modelo</label><select id="calcModel"></select></div>
 <div><label>Pacote</label><select id="calcPack"></select></div>
 <div class="out" id="calcOut"><b>—</b><p class="mut">Selecione as opções para ver a estimativa.</p></div></div></div></section>
 
-<section id="depoimentos" style="padding-top:20px"><div class="wrap"><h2 style="text-align:center">Quem já usa</h2><p class="lead">Desenvolvedores que colocaram o HaxCode no dia a dia.</p>
+<section id="depoimentos"><div class="wrap"><h2 style="text-align:center">Quem já usa</h2><p class="lead">Desenvolvedores que colocaram o HaxCode no dia a dia.</p>
 <div class="testi"><div class="card rv"><blockquote>“Uso no Claude Code todos os dias. O saldo aparece no painel e nunca fiquei sem no meio de uma tarefa.”</blockquote><div class="who"><b>Marcos R.</b><span class="mut">Desenvolvedor full-stack</span></div></div>
 <div class="card rv"><blockquote>“Migrei do plano oficial e economizei bastante. A chave funciona igual, sem configuração estranha.”</blockquote><div class="who"><b>Juliana P.</b><span class="mut">Engenheira de software</span></div></div>
 <div class="card rv"><blockquote>“Comprei o pacote de teste, vi o consumo por modelo e depois peguei o maior. Simples e transparente.”</blockquote><div class="who"><b>Rafael T.</b><span class="mut">Freelancer</span></div></div></div></div></section>
 
-<section id="garantia" style="padding-top:20px"><div class="wrap" style="max-width:860px"><div class="card guarantee rv"><span class="ic">🛡️</span><div><h2>Garantia de 7 dias</h2><p class="mut" style="margin-top:8px">Se o serviço não atender, você pede o reembolso em até 7 dias após a compra — sem perguntas, sem letra miúda. O saldo do pacote é retirado da sua conta e o valor volta pelo mesmo Pix.</p></div></div></div></section>
+<section id="garantia"><div class="wrap" style="max-width:860px"><div class="card guarantee rv"><span class="ic">🛡️</span><div><h2>Garantia de 7 dias</h2><p class="mut" style="margin-top:8px">Se o serviço não atender, você pede o reembolso em até 7 dias após a compra — sem perguntas, sem letra miúda. O saldo do pacote é retirado da sua conta e o valor volta pelo mesmo Pix.</p></div></div></div></section>
 
-<section id="faq" style="padding-top:20px"><div class="wrap" style="max-width:760px"><h2 style="text-align:center">Dúvidas frequentes</h2><p class="lead">O que você precisa saber antes de comprar.</p>
+<section id="faq"><div class="wrap" style="max-width:760px"><h2 style="text-align:center">Dúvidas frequentes</h2><p class="lead">O que você precisa saber antes de comprar.</p>
 <details><summary>Como os tokens são contados?</summary><p>Somamos os tokens reais de cada chamada (entrada, cache e saída) e multiplicamos pelo multiplicador do modelo usado. Você vê o detalhe de cada chamada no painel.</p></details>
 <details><summary>O que acontece quando o saldo acaba?</summary><p>As chamadas passam a ser recusadas até você comprar um novo pacote. Seu histórico continua no painel e a mesma chave volta a funcionar após a recarga.</p></details>
 <details><summary>Posso escolher o modelo?</summary><p>Sim. Você escolhe o modelo em cada chamada, e o modelo que respondeu vem no cabeçalho <code>x-model-used</code>. Nunca trocamos o modelo por baixo dos panos.</p></details>
@@ -350,7 +357,7 @@ footer a:hover{color:#fff}
 <details><summary>Vocês emitem nota fiscal?</summary><p>Sim, sob demanda. Peça pelo contato do site informando o número do pedido e seus dados.</p></details>
 <details><summary>Como sei se o serviço está no ar?</summary><p>A página <a href="#ao-vivo">/status</a> mostra uptime e latência das últimas 24 horas e 7 dias, sem precisar perguntar no suporte.</p></details></div></section>
 
-<section id="comecar" style="padding-top:20px"><div class="wrap" style="max-width:860px"><div class="card rv" style="text-align:center;padding:38px 26px"><h2>Pronto para começar?</h2><p class="lead" style="margin:12px auto 26px">Crie sua conta, pague com Pix e receba a chave em minutos. Garantia de 7 dias.</p><div class="cta" style="justify-content:center"><button class="btn lg" onclick="openCheckout(3)">Comprar o Pack 500M</button><a class="btn lg ghost" href="#pacotes">Ver todos os pacotes</a></div></div></div></section>
+<section id="comecar"><div class="wrap" style="max-width:860px"><div class="card rv" style="text-align:center;padding:38px 26px"><h2>Pronto para começar?</h2><p class="lead" style="margin:12px auto 26px">Crie sua conta, pague com Pix e receba a chave em minutos. Garantia de 7 dias.</p><div class="cta" style="justify-content:center"><button class="btn lg" onclick="openCheckout(3)">Comprar o Pack 500M</button><a class="btn lg ghost" href="#pacotes">Ver todos os pacotes</a></div></div></div></section>
 
 <footer><div class="wrap"><span>© Haxcode · Demo completa</span><span><a href="#ao-vivo" style="margin-right:14px">Status</a><a href="#faq" style="margin-right:14px">Dúvidas</a><span>Suporte: contato@haxcode.com.br</span></span></div></footer>
 
@@ -526,6 +533,7 @@ function init() {
   const key = new THREE.DirectionalLight("#F4F1EA", 2.2); key.position.set(-5, 9, 8); scene.add(key);
   const rim = new THREE.DirectionalLight("#FF7A3D", 3.8); rim.position.set(7, 4, -9); scene.add(rim);
   const C = V(0, 3, 0);
+  const LOOK = V(C.x - (mobile ? 1.15 : 3.6), C.y + (mobile ? 1.0 : 0), C.z);
   const under = new THREE.PointLight("#FF5A1F", 10, 0, 2); under.position.set(0, .9, .9); scene.add(under);
   const seg = mobile ? 110 : 170;
   const gGeo = new THREE.PlaneGeometry(140, 140, seg, seg); gGeo.rotateX(-Math.PI / 2);
@@ -687,7 +695,7 @@ function init() {
     mouse.lerp(mT, Math.min(1, dt * 3));
     look.lerp(mT, Math.min(1, dt * 4));
     camera.position.set(mouse.x * .32 * mv, 4.2 + mouse.y * .18 * mv, 13.5);
-    camera.lookAt(C);
+    camera.lookAt(LOOK);
     glow += ((.35 + .2 * Math.sin(time * 1.3)) - glow) * Math.min(1, dt * 6);
     updateMascot(.02 + Math.sin(time * .3) * .008, time);
     held.scale.setScalar(1); held.position.y = .05 + Math.sin(time * 2) * .05;
