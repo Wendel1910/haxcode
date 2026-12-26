@@ -662,21 +662,28 @@ export const painelPage = () => shell("Meu painel", `
 <style>
 .top{border-bottom:1px solid var(--line);background:#0A0C0Ed9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:30}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.ph{position:relative;padding:44px 0 0;background:radial-gradient(700px 260px at 15% 0,#FF5A1F26,transparent),radial-gradient(500px 220px at 90% 0,#FF5A1F14,transparent)}
-.ph .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.ph h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.03em;font-weight:900;line-height:1.05}
-.ph h1 .grad{font-style:normal}
-.tabs{display:flex;gap:8px;margin-top:28px;overflow-x:auto;padding-bottom:4px}
-.tabs a{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:10px 18px;color:var(--mut);font-weight:600;cursor:pointer;border:1.5px solid transparent;border-radius:99px;white-space:nowrap;transition:.2s}
-.tabs a:hover{color:#fff;border-color:var(--line2)}
-.tabs a.on{color:#0A0C0E;background:var(--sun);border-color:var(--sun)}
+.userchip{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--a);color:#0A0C0E;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;text-transform:uppercase}
+.dhead{padding:36px 0 0}
+.dhead .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.dhead h1{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;font-weight:900;line-height:1.1}
+.dhead .sub{color:var(--mut);margin-top:6px;font-size:15px}
+.dhead .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin-top:26px;padding:5px;background:#11151A;border:1px solid var(--line);border-radius:99px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 18px;color:var(--mut);font-weight:600;cursor:pointer;border-radius:99px;white-space:nowrap;transition:.2s}
+.tabs a:hover{color:#fff}
+.tabs a.on{color:#0A0C0E;background:var(--sun);box-shadow:0 6px 18px -8px #FF5A1F88}
 .tabs small{opacity:.65;text-transform:none;letter-spacing:0}
-main{padding:28px 0 80px}main h2{font-size:24px;letter-spacing:-.02em;margin:0 0 16px}
-.strip{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 22px}
-.strip .v{font-family:var(--display);font-size:26px;font-weight:900;letter-spacing:-.02em}
-.strip .sp{flex:1}
-.meter{display:flex;align-items:center;gap:10px;min-width:200px}.meter .bar{flex:1}.meter b{font-size:13px;min-width:38px;text-align:right}
-.ch{padding:0;overflow:hidden;margin-top:14px}.ch .hd{padding:20px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+main{padding:26px 0 80px}main h2{font-size:22px;letter-spacing:-.02em;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kpi .l{font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);display:flex;align-items:center;gap:7px}
+.kpi .v{font-family:var(--display);font-size:30px;font-weight:900;letter-spacing:-.02em;margin:8px 0 4px}
+.kpi .s{font-size:13px;color:var(--mut)}
+.kpi .bar{margin-top:12px}
+.alert{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 20px;margin-top:14px;border:1px solid #fbbf2455;background:#2e2a08;border-radius:16px;font-size:14px}
+.alert b{color:var(--warn)}
+.ch{padding:0;overflow:hidden;margin-top:14px}.ch .hd{padding:20px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .ch .num{font-family:var(--display);font-size:clamp(34px,6vw,50px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
 .seg{display:inline-flex;border:1.5px solid var(--line2);border-radius:99px;overflow:hidden;height:38px}
 .seg button{font:inherit;font-weight:600;font-size:13px;background:transparent;color:var(--mut);border:0;padding:0 16px;cursor:pointer}.seg button.on{background:var(--sun);color:#0A0C0E}
@@ -689,14 +696,15 @@ main{padding:28px 0 80px}main h2{font-size:24px;letter-spacing:-.02em;margin:0 0
 .cols .c em{position:absolute;bottom:calc(var(--h) + 6px);font-style:normal;font-size:11px;color:#C9CDD2;white-space:nowrap;font-family:var(--mono)}
 .xl{display:flex;gap:2.5%;margin:8px 22px 14px 58px;padding:0 2%}.xl span{flex:1;text-align:center;font-size:11.5px;color:var(--mut);font-family:var(--mono)}.xl span.t{color:var(--ok);font-weight:700}
 .ft{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);background:#11151A}.ft b{color:#fff}
-.acc{margin-top:14px;padding:0}.acc summary{padding:16px 22px;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}.acc summary:after{content:"⌄";color:var(--mut)}
-.acc[open] summary{border-bottom:1px solid var(--line)}.acc .in{padding:18px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.acc .in .l{font-size:12.5px;color:var(--mut)}.acc .in b{font-size:17px}
-.lg{margin-top:14px;padding:0}.lg .hd{padding:18px 22px;border-bottom:1px solid var(--line)}.lg .hd h3{font-size:18px}
+.limcard{margin-top:14px;padding:0;overflow:hidden}
+.limcard .hd{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.limcard .hd h3{font-size:17px}
+.limcard .in{padding:18px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.limcard .in .l{font-size:12.5px;color:var(--mut)}.limcard .in b{font-size:17px}
+.lg{margin-top:14px;padding:0}.lg .hd{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lg .hd h3{font-size:18px}
 .row{display:grid;grid-template-columns:185px 1fr 150px 20px;gap:12px;align-items:center;padding:13px 22px;border-bottom:1px solid #23272E;cursor:pointer;font-size:14px}
 .row:hover{background:#ffffff05}.row .mono{color:var(--mut);font-size:12.5px}.row .m{font-weight:700}.row .r{text-align:right}
 .det{display:none;padding:14px 22px 18px;background:#11151A;border-bottom:1px solid #23272E;gap:18px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.det.on{display:grid}.det .l{font-size:12px;color:var(--mut)}
 @media(max-width:700px){.row{grid-template-columns:1fr 110px 20px}.row .mono{display:none}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.price{font-size:30px;font-weight:800;margin:6px 0;letter-spacing:-.02em}
 .key{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.key code{flex:1;padding:12px;min-width:240px}
 .hl{border-color:#FF5A1F99;background:linear-gradient(180deg,#FF5A1F14,var(--card))}
 .cmd{position:relative;background:#11151A;border:1px solid var(--line2);border-radius:14px;padding:16px 90px 16px 16px;font-family:var(--mono);font-size:13px;line-height:1.9;color:#C9CDD2;white-space:pre-wrap;word-break:break-all}
@@ -719,28 +727,30 @@ main{padding:28px 0 80px}main h2{font-size:24px;letter-spacing:-.02em;margin:0 0
 .pc .save{display:inline-block;align-self:flex-start;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ok);background:#34d3991a;border:1px solid #34d39944;padding:3px 10px;border-radius:99px}
 .empty{padding:50px 20px;text-align:center;color:var(--mut)}
 </style>
-<div class="top"><div class="wrap"><a class="logo" href="/"><i></i><span id="brand">Haxcode</span></a><div><span class="mut" id="who" style="margin-right:14px"></span><button class="btn ghost sm" onclick="out()">Sair</button></div></div></div>
-<div class="ph"><div class="wrap"><div><h1>Seu <span class="grad">Claude Code</span></h1><p class="mut" style="margin-top:6px">Acompanhe o consumo, compre mais tokens ou configure a sua chave.</p></div><div style="display:flex;gap:10px;align-items:center"><button class="btn ghost sm" id="rf" onclick="refresh()">&#8635; Atualizar</button><span id="st" class="badge ok">Carregando</span></div></div>
+<div class="top"><div class="wrap"><a class="logo" href="/"><i></i><span id="brand">Haxcode</span></a><div class="userchip"><span class="avatar" id="av">?</span><span class="mut" id="who"></span><button class="btn ghost sm" onclick="out()">Sair</button></div></div></div>
+<div class="dhead"><div class="wrap"><div><h1 id="hello">Olá</h1><p class="sub">Acompanhe seu saldo, consumo e sua chave de acesso.</p></div><div class="acts"><span id="st" class="badge ok">Carregando</span><button class="btn ghost sm" id="rf" onclick="refresh()">&#8635; Atualizar</button></div></div>
 <div class="wrap"><div class="tabs" id="tabs"><a data-t="use" class="on">Consumo</a><a data-t="key">Acesso <small>(chave)</small></a><a data-t="buy">Comprar <small>(tokens)</small></a><a data-t="ord">Pedidos</a></div></div></div>
 <main><div class="wrap">
 <div id="once"></div>
 <div class="tab on" id="t-use">
- <div class="card strip" id="strip"></div>
+ <div class="kpis" id="kpi"></div>
+ <div id="lowbal"></div>
  <div class="card ch"><div class="hd"><div><div class="mut" style="font-size:13px">Últimos 7 dias</div><div><span class="num" id="tot">0</span> <span class="mut" id="unit">tokens</span> <span class="mut" style="font-size:13px;margin-left:6px" id="today"></span></div></div>
   <div class="seg" id="seg"><button class="on" data-m="sold">Tokens</button><button data-m="calls">Requisições</button></div></div>
   <div class="plot" id="plot"></div><div class="xl" id="xl"></div>
   <div class="ft"><span id="f1"></span><span id="f2"></span></div></div>
- <details class="card acc" open><summary>Limites da chave</summary><div id="win"></div><div class="in" id="lim"></div></details>
+ <div class="card limcard"><div class="hd"><h3>Limites da chave</h3><span class="mut" style="font-size:13px">Validade e tetos da sua chave</span></div><div id="win"></div><div class="in" id="lim"></div></div>
  <div class="card lg"><div class="hd"><h3>Logs de uso</h3><div class="mut" style="font-size:13px">Horário de Brasília · chamadas mais recentes</div></div><div id="logs"></div></div>
 </div>
 <div class="tab" id="t-key">
- <div class="card" style="padding:28px"><h2 style="font-size:28px">Chave</h2>
- <div class="kg"><div><label>Chave de acesso</label><div class="kr"><code id="kv">sem chave</code><button class="btn ghost sm ic" id="eye" onclick="eye()" title="Mostrar">&#128065;</button><button class="btn ghost sm ic" onclick="copyKey()" title="Copiar">&#10064;</button></div><p class="mut" style="font-size:12px;margin-top:8px" id="kh">Sua chave é individual. Mantenha-a em segredo.</p></div>
- <div><label>Endereço da API</label><div class="kr"><code id="ku"></code><button class="btn ghost sm ic" onclick="copy(origin)" title="Copiar">&#10064;</button></div></div></div>
+ <div class="card" style="padding:28px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-size:28px;margin:0">Chave</h2><span id="kstat" class="badge ok">Acesso ativo</span></div>
+ <p class="mut" style="margin:8px 0 4px;font-size:14px">Uma chave por conta. Ela é individual — mantenha-a em segredo.</p>
+ <div class="kg"><div><label>Chave de acesso</label><div class="kr"><code id="kv">sem chave</code><button class="btn ghost sm ic" id="eye" onclick="eye()" title="Mostrar">&#128065;</button><button class="btn ghost sm ic" onclick="copyKey()" title="Copiar">&#10064;</button></div><p class="mut" style="font-size:12px;margin-top:8px" id="kh">A chave completa só aparece logo após a compra ou ao gerar uma nova.</p></div>
+ <div><label>Endereço da API</label><div class="kr"><code id="ku"></code><button class="btn ghost sm ic" onclick="copy(origin)" title="Copiar">&#10064;</button></div><p class="mut" style="font-size:12px;margin-top:8px">Use este endereço como base em qualquer app compatível.</p></div></div>
  <details style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px"><summary style="cursor:pointer;font-weight:700">Configurar no terminal</summary>
  <div class="mut" style="font-size:12.5px;margin:14px 0 6px">Mac, Linux e WSL</div><div class="cmd" id="c1"></div>
  <div class="mut" style="font-size:12.5px;margin:14px 0 6px">Windows (PowerShell)</div><div class="cmd" id="c2"></div></details>
- <p class="mut" style="margin-top:16px;font-size:14px">Perdeu a chave? <a href="#" style="color:var(--sun)" onclick="rot();return false">Gerar uma nova</a>. A antiga deixa de funcionar e o saldo continua.</p></div></div>
+ <p class="mut" style="margin-top:16px;font-size:14px">Perdeu a chave? <a href="#" style="color:var(--sun)" onclick="rot();return false">Gerar uma nova</a>. A antiga deixa de funcionar e o saldo continua.</p></div>
  <div class="card" style="margin-top:14px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h2 style="font-size:24px;margin-bottom:6px">Como testar</h2><p class="mut">Depois de configurar, rode <code>claude</code> no terminal. Cada chamada aparece em Consumo.</p></div><button class="btn ghost" onclick="tab('use')">Ver consumo</button></div>
 </div>
 <div class="tab" id="t-buy">
@@ -759,6 +769,7 @@ function tab(t){document.querySelectorAll('#tabs a').forEach(a=>a.classList.togg
 document.querySelectorAll('#tabs a').forEach(a=>a.onclick=()=>tab(a.dataset.t));
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x==b));chart()});
 const h=location.hash.slice(1);if(['use','key','buy','ord'].includes(h))tab(h);
+window.addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(['use','key','buy','ord'].includes(hh))tab(hh)});
 fetch('/api/site').then(r=>r.json()).then(s=>$('brand').textContent=s.brand);
 async function out(){await J('/api/c/logout');location='/'}
 async function rot(){if(!confirm('A chave atual vai parar de funcionar. Continuar?'))return;await J('/api/c/rotate');load()}
@@ -789,25 +800,30 @@ async function buy(id){$('pay').innerHTML='<div class="card">Gerando Pix...</div
 async function refresh(){const b=$('rf');b.disabled=true;b.textContent='Atualizando…';try{await load();toast('Consumo atualizado')}finally{b.disabled=false;b.innerHTML='&#8635; Atualizar'}}
 async function load(){
   const r=await fetch('/api/c/me');if(r.status==401){location='/';return}
-  S=await r.json();const s=S;$('who').textContent=s.name;
+  S=await r.json();const s=S;$('who').textContent=s.name;$('hello').textContent='Olá, '+(s.name||'').split(' ')[0]+'.';$('av').textContent=(s.name||'?').trim().charAt(0)||'?';
   $('once').innerHTML=s.key_once?'<div class="card hl" style="margin-bottom:18px"><b>Sua chave de acesso</b><span class="mut"> · copie agora, ela não será mostrada de novo</span><div class="key" style="margin-top:12px"><code>'+esc(s.key_once)+'</code><button class="btn sm" onclick="copy(\\''+esc(s.key_once)+'\\')">Copiar</button><button class="btn ghost sm" onclick="ack()">Já copiei</button></div></div>':'';
   cmds(s.key_once);FK=s.key_once||null;shown=false;$('kv').textContent=s.key_prefix?s.key_prefix+'••••••••••••••••'+(s.key_last4||''):'sem chave: compre um pacote';$('ku').textContent=origin;
   const ex=s.expires_at&&s.expires_at<Date.now();
   $('st').className='badge '+(!s.key_prefix?'warn':s.balance<=0||ex?'bad':'ok');$('st').textContent=!s.key_prefix?'Sem pacote':ex?'Pacote expirado':s.balance<=0?'Saldo esgotado':'Acesso ativo';
+  const ks=$('kstat');if(ks){ks.className=$('st').className;ks.textContent=$('st').textContent;}
   U=s.key_prefix?await fetch('/api/c/usage').then(x=>x.json()):{days:[],logs:[],total_bought:0};
   const bought=Math.max(U.total_bought||0,s.balance),pct=bought?Math.max(0,Math.min(100,100*s.balance/bought)):0;
-  $('strip').innerHTML='<span class="mut">Saldo de tokens</span><span class="v">'+f(s.balance)+'</span><span class="mut" style="font-size:13px">'+(s.expires_at?'Válido até '+dd(s.expires_at):'Sem prazo de validade')+'</span><span class="sp"></span><div class="meter"><div class="bar"><i style="width:'+pct+'%;'+(pct<15?'background:var(--bad)':'')+'"></i></div><b>'+Math.round(pct)+'%</b></div><button class="btn sm" onclick="tab(\\'buy\\')">Renovar ↗</button>';
-  {const lastPaid=(s.orders||[]).find(o=>o.status=='paid'&&o.pack_id&&!o.once);if(s.key_prefix&&((s.balance>0&&s.balance<5e6)||(U.total_bought&&s.balance>0&&s.balance/U.total_bought<.1)))$('strip').innerHTML+='<div class="warn" style="width:100%;font-size:14px"><b>Saldo baixo.</b> Compre mais tokens para não ficar sem acesso. '+(lastPaid?'<button class="btn sm" style="margin-left:8px" onclick="rebuy('+lastPaid.pack_id+')">Comprar de novo: '+esc(lastPaid.pack)+'</button>':'')+'</div>'}
+  const use7=(U.days||[]).reduce((a,x)=>a+(x.sold||0),0),calls7=(U.days||[]).reduce((a,x)=>a+(x.calls||0),0);
+  const pr0=U.projection;
+  $('kpi').innerHTML=
+   '<div class="card kpi"><div class="l">Saldo de tokens</div><div class="v">'+f(s.balance)+'</div><div class="s">'+(s.expires_at?'Válido até '+dd(s.expires_at):'Sem prazo de validade')+'</div><div class="bar"><i style="width:'+pct+'%;'+(pct<15?'background:var(--bad)':'')+'"></i></div><div class="s" style="margin-top:8px">'+Math.round(pct)+'% do total comprado · <a href="#" onclick="tab(\\'buy\\');return false" style="color:var(--sun)">Renovar ↗</a></div></div>'
+   +'<div class="card kpi"><div class="l">Uso · 7 dias</div><div class="v">'+compact(use7)+'</div><div class="s">tokens descontados</div></div>'
+   +'<div class="card kpi"><div class="l">Chamadas · 7 dias</div><div class="v">'+f(calls7)+'</div><div class="s">requisições feitas</div></div>'
+   +'<div class="card kpi"><div class="l">Projeção de saldo</div><div class="v">'+(pr0&&pr0.avg_daily>0?(pr0.days_left==null?'—':pr0.days_left<1?'&lt; 1 dia':Math.round(pr0.days_left)+' dias'):'—')+'</div><div class="s">'+(pr0&&pr0.avg_daily>0?'No ritmo atual ('+f(pr0.avg_daily)+' tokens/dia)':'Sem uso recente para projetar')+'</div></div>';
+  {const lastPaid=(s.orders||[]).find(o=>o.status=='paid'&&o.pack_id&&!o.once);$('lowbal').innerHTML=(s.key_prefix&&((s.balance>0&&s.balance<5e6)||(U.total_bought&&s.balance>0&&s.balance/U.total_bought<.1)))?'<div class="alert"><b>Saldo baixo.</b><span>Compre mais tokens para não ficar sem acesso.</span>'+(lastPaid?'<button class="btn sm" onclick="rebuy('+lastPaid.pack_id+')">Comprar de novo: '+esc(lastPaid.pack)+'</button>':'')+'</div>':''}
   if(!U.days.length){const z=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-3*3600e3-i*864e5).toISOString().slice(0,10);z.push({day:d,real:0,sold:0,calls:0})}U.days=z}
   $('lim').innerHTML='<div><div class="l">Chave</div><b>'+esc(s.key_prefix||'-')+'…</b></div><div><div class="l">Validade</div><b>'+dd(s.expires_at)+'</b></div><div><div class="l">Limite diário</div><b>'+(s.daily_limit?f(s.daily_limit)+' tokens':'sem limite')+'</b></div><div><div class="l">Usado hoje</div><b>'+f(s.used_today)+'</b></div>';
   const w=s.window;$('win').innerHTML=w&&w.limit>0?'<div style="padding:22px 22px 4px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="mut mono">&#9889; Sua janela de '+w.hours+(w.hours==1?' hora':' horas')+'</span><span><b style="font-size:20px">'+f(w.used)+'</b> <span class="mut">de '+compact(w.limit).replace(' mi',' milhões').replace(' bi',' bilhões').replace(' mil',' mil')+'</span></span></div><div class="bar" style="height:10px;margin:12px 0"><i style="width:'+Math.min(100,100*w.used/w.limit)+'%;'+(w.used/w.limit>.85?'background:var(--bad)':'')+'"></i></div><p class="mut" style="font-size:13.5px">Você pode usar até '+compact(w.limit).replace(' mi',' milhões').replace(' bi',' bilhões')+' de entrada a cada '+w.hours+(w.hours==1?' hora':' horas')+'. É um limite de ritmo, para nenhum cliente derrubar o dos outros — ele renova sozinho, sem você fazer nada.'+(w.used>=w.limit&&w.resets_at?' <b>Renova em cerca de '+Math.max(1,Math.ceil((w.resets_at-Date.now())/60000))+' min.</b>':'')+'</p></div>':'';
   chart();logs();
   const bm=U.by_model||[];
   const bmHtml=bm.length?'<div class="card tw" style="margin-top:14px"><div style="padding:18px 22px 4px"><b>Consumo por modelo</b> <span class="mut" style="font-size:13px">· todo o histórico desta chave</span></div><table><thead><tr><th>Modelo</th><th>Chamadas</th><th>Tokens reais</th><th>Descontados</th><th>Custo est.</th></tr></thead><tbody>'+bm.map(m=>'<tr><td>'+esc(m.model)+'</td><td>'+f(m.calls)+'</td><td>'+f((m.input_tokens||0)+(m.output_tokens||0))+'</td><td>'+f(m.credits)+'</td><td>'+reais(m.cost_brl||0)+'</td></tr>').join('')+'</tbody></table></div>':'';
-  const pr=U.projection;
-  const projHtml=pr&&pr.avg_daily>0?'<div class="card" style="margin-top:14px"><b>Projeção de saldo</b><p class="mut" style="margin-top:6px;font-size:14px">No ritmo atual ('+f(pr.avg_daily)+' tokens/dia, média de '+pr.based_on_days+' dia(s)), seu saldo dura <b style="color:var(--txt)">'+(pr.days_left==null?'—':pr.days_left<1?'menos de 1 dia':Math.round(pr.days_left)+' dias')+'</b>.</p></div>':'';
   const old=$('bmWrap');if(old)old.remove();
-  const lg=$('logs').closest('.card');lg.insertAdjacentHTML('beforebegin','<div id="bmWrap">'+bmHtml+projHtml+'</div>');
+  const lg=$('logs').closest('.card');lg.insertAdjacentHTML('beforebegin','<div id="bmWrap">'+bmHtml+'</div>');
   $('ord').innerHTML=s.orders.length?s.orders.map(o=>'<tr><td>'+o.id+'</td><td>'+esc(o.pack)+'</td><td>'+brl(o.price_cents)+'</td><td>'+(o.status=='paid'?'<span class="badge ok">pago</span>':'<span class="badge warn">aguardando</span>')+'</td><td>'+(o.status=='paid'?'<a href="/recibo/'+o.id+'" target="_blank" style="color:var(--sun)">Ver recibo</a>'+(o.pack_id&&!o.once?' · <a href="#" style="color:var(--sun)" onclick="rebuy('+o.pack_id+');return false">Comprar de novo</a>':''):'')+'</td></tr>').join(''):'<tr><td class="mut">Nenhum pedido ainda.</td></tr>';
 }
 const pm=x=>x.price_cents/(x.tokens/1e6);const money=c=>{const v=(c/100).toFixed(2).split('.');return 'R$ '+Number(v[0]).toLocaleString('pt-BR')+'<small>,'+v[1]+'</small>'};
